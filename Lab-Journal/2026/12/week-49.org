@@ -140,3 +140,4 @@
   - terminar o rehacer el video limpio y sin fondo de la Ola_45 (Quinta iteración/Día 2/ola_limpia.log);
   - definir la iluminación: parpadeo, reflejos y empañado;
   - texto del apéndice con FA_sensor_lineal.
+- Idea para mañana: en un Δt chico, moverse con la ola (en su sistema de referencia queda quieta) y promediar esos cuadros para tener bien definido el perfil.
