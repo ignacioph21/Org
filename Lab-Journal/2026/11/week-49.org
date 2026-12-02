@@ -1,0 +1,51 @@
+#+TITLE: Journal Week 49
+#+OPTIONS: toc:2
+#+BIBLIOGRAPHY: ../../../references.bib
+#+CITE_EXPORT: csl chicago-author-date.csl
+
+* Table of Contents :TOC:noexport:
+
+* Referencias
+#+PRINT_BIBLIOGRAPHY:
+
+* 2026-11-30
+** [09:20] Capilaridad en la rotura: lectura y números adimensionales de la JONSWAP de sensores (Cuarta iteración, Día 5)
+- Pedido: leer la tesis de Xu (2022), Deike et al. (2015) y las reviews de Duncan (2001), Perlin et al. (2013) y Perlin & Schultz (2000).
+  Contexto: medimos spilling con pie y capilares parásitas que nunca atrapan aire, cerca del límite de overturning de Deike, pero
+  rompen (no es micro-breaking). Después: comparar los números adimensionales de la JONSWAP de sensores y buscar una ola parecida a las
+  de Duncan. Hoy, si se llega, una foto de alta resolución del instante de rotura, para pensar cómo medir la energía de tensión
+  superficial mientras la ola avanza y hace shoaling.
+- Reporte: [[file:../../../Assets/2026/11/Day_30/reporte_dia5.pdf][reporte_dia5.pdf]] (10 p.). Notas de lectura con página por cifra en Cuarta iteración/Día 5/Bibliografía/.
+- Lo principal:
+  - es el spilling "dominado por la tensión superficial" de Duncan y Liu & Duncan (bulto, pie, capilares, separación, sin vuelco ni aire);
+  - no es el micro-breaking de Xu, que en agua limpia no rompe;
+  - con la definición de agua profunda de Deike, las 2172 olas JONSWAP quedan en "no rompe";
+  - con un mapeo local del frente, las olas sueltas en la rotura caen en spilling, pegadas a la frontera de vuelco.
+- Los sensores no resuelven las capilares (residuo = ruido). La ola más parecida a las de Duncan es Ola_27 del video.
+- La energía de tensión superficial de la superficie libre es ≲ 0,5 % de E_p y la domina el frente, no las capilares. Donde la tensión
+  superficial puede pesar es la histéresis de la línea de contacto en las paredes (a medir).
+- Perlin & Schultz (2000): el PDF no está en Zotero/storage (el adjunto apunta a un archivo que no existe); no se leyó. A volver a adjuntar.
+
+** [16:05] Basilisk: réplica de Deike, tanque numérico de la JONSWAP y olas sueltas 36/37 forzadas con el video (Cuarta iteración, Día 5)
+- Pedidos del día: correr la réplica del spilling de Deike (2015) subiendo la resolución de a poco, sin guardar todos los cuadros; forzar
+  en un borde para emular la JONSWAP sobre la rampa (forzar cerca de la rotura, corrida gruesa + zoom); renders de la interfaz en el
+  reporte; después, comparar con los videos, sobre todo las olas 36/37.
+- Reporte (en curso): [[file:../../../Assets/2026/11/Day_30/basilisk_spilling.pdf][basilisk_spilling.pdf]]. Códigos y corridas en
+  Posgrado/Simulaciones Basilisk/ (deike2015, tanque_jonswap, olas_sueltas; migrado desde Día 5 a las 16:20); ~300 MB en total, sin películas.
+- Deike: la réplica da spilling (sin vuelco ni burbujas); a nivel 10 pierde 64 % de la energía en 4 períodos (Deike ~65–70 %).
+- JONSWAP: el tramo desde S2 reproduce S2 (r 0,99) y la secuencia en S3 (r 0,80–0,91 por ventanas), ~0,14 s tarde. El retraso es de
+  geometría: +2 mm de agua lo baja solo un 40 %, así que lo más probable es que S3 esté 3–5 cm más cerca de S2 que en el esquema.
+  Zoom a nivel 12 (Δ = 0,2 mm):
+  - la ola débil muestra el pie de Duncan, con rizos de 2–3 mm y el frente ≤ 77°;
+  - la empinada muestra el bulto soltando vórtices (spilling desarrollado), sin aire.
+- Olas 36/37 (forzadas con η del video en el borde profundo del cuadro, con entrada absorbente):
+  - r 0,97–0,99 en η(x,t);
+  - el frente llega a 90° cuando el video muestra el rodillo;
+  - en la 36, la energía disipada coincide (55 contra 54 %, con el mismo balance del Día 4).
+  - Diferencia: escalón con pie en 2D contra frente suave en la línea de contacto. Quizás el menisco en la pared; hace falta fotografiar el plano medio.
+- Laboratorio (tarde, agua vieja): al 90 % la ola atrapa burbujitas, al 80 % no; tomas Dia_3_Ola_38–40 (zoom, obturador 4 ms, crudos en
+  Día 5/Videos/crudo). Cuba vaciada; repetir con agua limpia, obturador ≤ 0,2 ms y la serie 70/80/90 %.
+  Simulación de la 36 ×1,125 (aproximación del 90 %), a nivel 11:
+  - al 90 % aparece un tren de burbujitas de ≤ 1,2 mm;
+  - al 80 % solo esporádicas;
+  - nivel 12 corriendo.

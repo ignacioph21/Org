@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Journal Week 49</title>
+<meta name="generator" content="Org Mode" />
+<link rel='stylesheet' href='../../../style.css' />
+<script defer src='../../../script.js'></script><style>.csl-entry{text-indent: -1.5em; margin-left: 1.5em;}</style>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Journal Week 49</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org8a3f2f4">Referencias</a></li>
+<li><a href="#org882dd9f">2026-12-01</a>
+<ul>
+<li><a href="#orgf9b1ad9">[13:55] Quinta iteración: cuba limpia y vaciada</a></li>
+<li><a href="#org5219e2c">[17:25] Calibración nueva de los sensores en la cuba chica (Calibración sensores/)</a></li>
+<li><a href="#org86042d9">[17:30] Basilisk: nivel 12 de la ola 36, entrada absorbente en el tanque y Deike con Bo = 70 (Simulaciones Basilisk)</a></li>
+<li><a href="#org99695d0">[19:25] Fotos de la rotura con agua limpia (Quinta iteración, Día 1)</a></li>
+<li><a href="#org1550c6d">[19:30] Cierre del día</a></li>
+</ul>
+</li>
+<li><a href="#org13c2638">2026-12-02</a>
+<ul>
+<li><a href="#org9145184">[08:55] Calibración de sensores, segundo intento (Calibración sensores/)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org8a3f2f4" class="outline-2">
+<h2 id="org8a3f2f4">Referencias</h2>
+<div class="outline-text-2" id="text-org8a3f2f4">
+<div class="csl-bib-body">
+</div>
+</div>
+</div>
+<div id="outline-container-org882dd9f" class="outline-2">
+<h2 id="org882dd9f">2026-12-01</h2>
+<div class="outline-text-2" id="text-org882dd9f">
+</div>
+<div id="outline-container-orgf9b1ad9" class="outline-3">
+<h3 id="orgf9b1ad9">[13:55] Quinta iteración: cuba limpia y vaciada</h3>
+<div class="outline-text-3" id="text-orgf9b1ad9">
+<ul class="org-ul">
+<li>La rampa, las paredes y el resto quedaron limpios. Se vació la cuba, cuyo agua vieja tenía suciedad visible en la superficie.</li>
+<li>Objetivo: repetir con agua limpia las fotos de la rotura que quedaron pendientes el 30/11.
+<ul class="org-ul">
+<li>Medir σ el mismo día.</li>
+<li>Obturador ≤ 0,2 ms.</li>
+<li>Iluminar el plano medio.</li>
+<li>Hacer la serie de amplitud 70/80/90 %.</li>
+</ul></li>
+<li>Carpeta: Quinta iteración/Día 1/.</li>
+<li>13:55: la cuba se está llenando con agua destilada nueva. Objetivo del día: una foto de alta resolución del instante del spilling.</li>
+<li>13:56: también se limpió la paleta. Forzado: la misma ola única del 30/11. El homing y los porcentajes de amplitud, a confirmar.
+Se filma como antes, a través de la pared de acrílico de 1 cm del tanque de olas.</li>
+<li>14:07: idea de recalibrar los sensores en todo el rango, bajando y subiendo (pendiente del 17/11). Al volver a montarlos, la inmersión
+no va a ser la misma que el 13/10. No importa para lo que se busca (la forma de la curva, no el cero), pero hay que medir
+la conductividad y la temperatura del agua.</li>
+<li>14:11: por ahora no se pueden medir la temperatura ni la conductividad. La ganancia de los sensores sirve como indicador de la conductividad.</li>
+<li>14:12: quedó el desagüe abierto y se perdieron ~2 cm de agua. Hasta que se vuelva a llenar el tanque (un par de horas) no se puede
+medir. Mientras tanto, los sensores.</li>
+<li>14:14: la calibración de los sensores se va a hacer en una cuba chica de 20 × 20 cm², para ahorrar agua si hay que repetirla.
+Hace falta armar una estructura de perfiles para sostener los sensores.</li>
+<li>14:47: cuadro destacado (&ldquo;este frame está muy bueno&rdquo;): Dia<sub>2</sub><sub>Ola</sub><sub>25</sub>, cuadro 65 (t = 260 ms). Queda en el índice
+Quinta iteración/Día 1/Cuadros destacados/. El original se exporta cuando esté conectado el disco Elements.</li>
+<li>15:07: la cuba se llena a ~1 cm/h y faltan por lo menos 2,5 cm; no estaría lista antes de las 17:37.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org5219e2c" class="outline-3">
+<h3 id="org5219e2c">[17:25] Calibración nueva de los sensores en la cuba chica (Calibración sensores/)</h3>
+<div class="outline-text-3" id="text-org5219e2c">
+<ul class="org-ul">
+<li>Se hizo en una cuba chica de 20 × 20 cm, con la DAQ manejada desde la notebook (driver Linux propio), no desde la compu de Windows.</li>
+<li>Generador igual que el 13/10: 61,3 kHz, 10 Vpp en modo 50 Ω, ±9,1 V en la referencia. Las portadoras de los sensores salen iguales a las de ese día.</li>
+<li>Orden de canales confirmado (canal n = sensor n) meciendo la cuba en dos direcciones: los doce signos de correlación coinciden con los modos de la caja.</li>
+<li>Primera calibración, subiendo de 2,1 a 6,3 cm en dos archivos, con el nivel leído a mano en 60 fotos. Sensibilidades:
+<ul class="org-ul">
+<li>canal 1: −0,0142 rad/cm (sin los 6 escalones más bajos, donde probablemente molestó una burbuja en el alambre);</li>
+<li>canal 2: −0,0170 rad/cm;</li>
+<li>canal 3: −0,0358 rad/cm.</li>
+</ul></li>
+<li>Los tres canales son lineales entre sí. Queda una curvatura chica, común a los tres. Y la segunda pasada da 4–6 % menos que la primera, también en los tres.</li>
+<li>Causa probable de lo común: la refracción. Con el celular por debajo del nivel, la línea del agua se ve a través del agua, que agranda ~15 % respecto de las rayas en el aire.</li>
+<li>Se repite la calibración de un tirón, de ~2 a ~7,5 cm (la ventana del manuscrito, ubicada por la fase, cae en ~45–72 mm de esta regla), con el celular por encima del nivel máximo.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org86042d9" class="outline-3">
+<h3 id="org86042d9">[17:30] Basilisk: nivel 12 de la ola 36, entrada absorbente en el tanque y Deike con Bo = 70 (Simulaciones Basilisk)</h3>
+<div class="outline-text-3" id="text-org86042d9">
+<ul class="org-ul">
+<li>Reporte actualizado: <a href="../../../Assets/2026/12/Day_01/basilisk_spilling.pdf">basilisk<sub>spilling.pdf</sub></a>. La versión del 30/11 quedó en Day<sub>30</sub>.</li>
+<li>Ola 36 a nivel 12 (0,195 mm). Se rehizo desde 0,30 s porque el 30/11 se cortó al apagar la compu.
+<ul class="org-ul">
+<li>Al 80 %: escalones capilares, sin vuelco, un solo bolsón de aire en 100 cuadros.</li>
+<li>Al 90 %: 46 de 100 cuadros con aire, en un tren entre 0,49 y 0,72 s, con bolsones de hasta 5 mm. A 0,66 s la cresta se enrula y encierra aire.</li>
+<li>Coincide con el laboratorio del 30/11: al 90 % atrapa burbujitas y al 80 % no.</li>
+</ul></li>
+<li>La entrada absorbente elimina el artefacto de los 19,65 s del tanque: el paso de tiempo no se desploma y la solución cambia solo junto a la entrada.</li>
+<li>Deike con Bo = 70 a nivel 10: la energía final converge (0,423, igual que a nivel 9). El casi-vuelco del nivel 9 era de la malla. Sin burbujas.</li>
+<li>D11 y el zoom de la ola fuerte del tanque quedaron pausados durante la calibración de los sensores.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org99695d0" class="outline-3">
+<h3 id="org99695d0">[19:25] Fotos de la rotura con agua limpia (Quinta iteración, Día 1)</h3>
+<div class="outline-text-3" id="text-org99695d0">
+<ul class="org-ul">
+<li>Tomas en el disco Elements, Quinta iteracion/Una ola/, todas a 1024 × 1024 y 500 fps:
+<ul class="org-ul">
+<li>Dia<sub>4</sub><sub>Ola</sub><sub>41</sub>, 423, 45 y 46 con obturador de 2 ms;</li>
+<li>Dia<sub>4</sub><sub>Ola</sub><sub>43</sub> y 44 con 0,5 ms (la 44 con los negros recalibrados).</li>
+</ul></li>
+<li>Crudos en Quinta iteración/Día 1/Videos/crudo/ y banda de la ola sin fondo en Videos/sin<sub>fondo</sub>/.</li>
+<li>Con 2 ms se ven el bulto de la cresta y el escalón del pie capilar con ondulaciones chicas, pero con mucho grano. Con 0,5 ms la imagen queda demasiado oscura.</li>
+<li>La falta de luz es el límite: a 2 ms se usa ~2 % del rango de 12 bits.</li>
+<li>Próxima vez: contraluz con un LED de corriente continua detrás del acrílico blanco, diafragma abierto y obturador de ~1 ms.</li>
+<li>Parámetros de las tomas de la tarde: escala temporal del forzado al 80 %, nivel ≈ 5,6 cm y homing del LinMot en −15.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org1550c6d" class="outline-3">
+<h3 id="org1550c6d">[19:30] Cierre del día</h3>
+<div class="outline-text-3" id="text-org1550c6d">
+<ul class="org-ul">
+<li>Calibración de sensores terminada. Propuesta de figura del apéndice (FA<sub>sensor</sub><sub>lineal</sub>) con una sola calibración, la del 13/10. Falta actualizar el texto del apéndice.</li>
+<li>Pendientes:
+<ul class="org-ul">
+<li>paralaje entre la regla y la pared;</li>
+<li>fotos de la rotura con contraluz;</li>
+<li>simulaciones pausadas (D11 y el zoom de la ola fuerte del tanque).</li>
+</ul></li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org13c2638" class="outline-2">
+<h2 id="org13c2638">2026-12-02</h2>
+<div class="outline-text-2" id="text-org13c2638">
+</div>
+<div id="outline-container-org9145184" class="outline-3">
+<h3 id="org9145184">[08:55] Calibración de sensores, segundo intento (Calibración sensores/)</h3>
+<div class="outline-text-3" id="text-org9145184">
+<ul class="org-ul">
+<li>Se repite la calibración en la cuba chica, con el mismo montaje y el mismo generador que el 01/12.</li>
+<li>Cambio: el celular se mueve con el nivel para que el menisco quede siempre centrado en la foto.</li>
+<li>Así la línea de mira queda horizontal a la altura del agua: sin paralaje entre la regla (afuera) y la línea del agua (pared de adentro).</li>
+<li>Objetivo: ver si la curvatura chica común a los tres canales del 01/12 era de la lectura del nivel o de los sensores.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
