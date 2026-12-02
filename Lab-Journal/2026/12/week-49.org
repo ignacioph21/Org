@@ -104,3 +104,11 @@
 - Como la curvatura parece real, la calibración de referencia es la de ayer (intento 2, de un tirón, 19–80 mm).
 - El intento 3 queda como control: con el celular a la altura del menisco la curvatura no cambia, así que es de los sensores y no de la lectura del nivel.
 - La figura del apéndice (FA_sensor_lineal) ya usa esos datos, así que no cambia.
+** [10:15] Voltajes del intento 3 y cable de los RLC
+- Al guardar, el usuario encontró desconectado el cable de potencia de los RLC. En las fotos se ve conectado, así que se salió al guardar.
+- Las señales lo confirman: referencia 9,1–9,3 V; portadoras 1,83 / 2,09 / 0,61 V (ayer 1,91 / 2,09 / 0,60; el 13/10, lo mismo).
+  - Misma componente continua y misma forma de onda que ayer.
+  - Ningún salto sostenido durante la medición.
+- La perturbación común no estaba ayer (máx 3 mrad) y hoy sí (22 % del tiempo, hasta 61 mrad).
+  - Lo distinto hoy: el celular se movía a mano junto a la cuba en cada escalón.
+  - Para confirmarlo: un minuto con el nivel quieto, acercando y alejando la mano sin tocar nada.
