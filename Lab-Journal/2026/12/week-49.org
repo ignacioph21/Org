@@ -77,7 +77,7 @@
 - Así la línea de mira queda horizontal a la altura del agua: sin paralaje entre la regla (afuera) y la línea del agua (pared de adentro).
 - Objetivo: ver si la curvatura chica común a los tres canales del 01/12 era de la lectura del nivel o de los sensores.
 
-** [10:10] Calibración, intento 3: resultados
+** [09:58] Calibración, intento 3: resultados
 - Medición de 09:16 a 09:34, subiendo de 20 a 83 mm, con el celular a la altura del menisco y el ventilador de pie apagado (ayer estaba prendido y pudo apuntar a la cuba).
 - Mientras el usuario estaba junto a la cuba (fotos, mover el celular, echar agua), los tres canales muestran una perturbación común.
   - Tiene una dirección fija entre canales, 1 : 0,32 : 0,28, distinta de la de un cambio de nivel, 1 : 1,27 : 2,63.
@@ -100,3 +100,7 @@
   - Los canales 2 y 3 bajaron juntos (su cociente no cambió). Puede ser la escala de los incrementos de ayer (paralaje con el celular fijo) o la temperatura del agua.
   - El canal 1 cambió además respecto de los otros dos.
 - La carpeta Calibración sensores/ quedó separada en Intento 1, 2 y 3.
+** [10:05] Calibración: queda la del 01/12 (intento 2)
+- Como la curvatura parece real, la calibración de referencia es la de ayer (intento 2, de un tirón, 19–80 mm).
+- El intento 3 queda como control: con el celular a la altura del menisco la curvatura no cambia, así que es de los sensores y no de la lectura del nivel.
+- La figura del apéndice (FA_sensor_lineal) ya usa esos datos, así que no cambia.
