@@ -112,3 +112,31 @@
 - La perturbación común no estaba ayer (máx 3 mrad) y hoy sí (22 % del tiempo, hasta 61 mrad).
   - Lo distinto hoy: el celular se movía a mano junto a la cuba en cada escalón.
   - Para confirmarlo: un minuto con el nivel quieto, acercando y alejando la mano sin tocar nada.
+** [11:30] Pruebas de iluminación (Quinta iteración, Día 2)
+- Tomas Dia_5_Ola_47 a 52 (11:09–11:26), 1024 × 1024 a 500 fps. Crudos en Quinta iteración/Día 2/Videos/crudo/.
+- La luz nueva parpadea a 100 Hz: a 500 fps son 5 cuadros por ciclo y uno sale casi negro (brillo medio, por ejemplo, 332 · 332 · 134 · 12 · 280).
+  - La luz del 01/12 variaba solo 1,3–1,4 %.
+- En las tomas 51 y 52 la cámara satura (hasta 8,6 % de la imagen en 4095). En las otras no.
+- La saturación que se veía en el primer crudo era del script: el contraste salía del primer cuadro, que era uno de los oscuros. Ahora sale de todos los cuadros.
+- Problemas de la prueba: demasiados reflejos, el acrílico se empaña con el calor de la lámpara y quedan gotitas pegadas, y el agua (destilada del 01/12) ya parece un poco vieja.
+- Ideas: LED de corriente continua (sin parpadeo y con menos calor), luz difusa o contraluz, y nunca antiempañante del lado de adentro (tensioactivos).
+** [11:59] Ola_45 del 01/12, limpia (Quinta iteración, Día 2)
+- Ruido medido en la toma (obturador 2 ms, poca luz):
+  - ruido común de 6–7 cuentas por píxel;
+  - grano fijo del sensor de 5,5 cuentas: el mismo patrón en la Ola_46 y otro antes de recalibrar los negros;
+  - bandas horizontales y verticales en cada cuadro y parpadeo de 2,8 %.
+- Limpieza (Códigos/ola_limpia.py):
+  - se compensa el parpadeo con el damero y se restan el grano fijo y las bandas;
+  - lo que no cambia se reemplaza por el fondo, mediana de los cuadros posteriores al paso de la ola;
+  - donde hay cambios, filtro de medias no locales con 5 cuadros y un enfoque suave.
+- En esta toma la ola ya entra en el primer cuadro: el fondo de ayer (primeros 60 cuadros) la tenía adentro y dejaba un fantasma en la versión sin fondo.
+- Cuadro de 74 ms, crudo arriba y limpio abajo:
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_02/Dia_4_Ola_45_t074ms_crudo_vs_limpio.png]]
+- El video entero (limpio y sin fondo) quedó corriendo al cerrar, en el 31 % a las 11:59. Se revisa mañana.
+** [12:00] Cierre del día
+- Calibración: queda la del 01/12 (intento 2); el intento 3 confirma que la curvatura es de los sensores.
+- Pendientes:
+  - terminar o rehacer el video limpio y sin fondo de la Ola_45 (Quinta iteración/Día 2/ola_limpia.log);
+  - definir la iluminación: parpadeo, reflejos y empañado;
+  - texto del apéndice con FA_sensor_lineal.
