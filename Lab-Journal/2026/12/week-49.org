@@ -76,3 +76,27 @@
 - Cambio: el celular se mueve con el nivel para que el menisco quede siempre centrado en la foto.
 - Así la línea de mira queda horizontal a la altura del agua: sin paralaje entre la regla (afuera) y la línea del agua (pared de adentro).
 - Objetivo: ver si la curvatura chica común a los tres canales del 01/12 era de la lectura del nivel o de los sensores.
+
+** [10:10] Calibración, intento 3: resultados
+- Medición de 09:16 a 09:34, subiendo de 20 a 83 mm, con el celular a la altura del menisco y el ventilador de pie apagado (ayer estaba prendido y pudo apuntar a la cuba).
+- Mientras el usuario estaba junto a la cuba (fotos, mover el celular, echar agua), los tres canales muestran una perturbación común.
+  - Tiene una dirección fija entre canales, 1 : 0,32 : 0,28, distinta de la de un cambio de nivel, 1 : 1,27 : 2,63.
+  - Hay saltos de hasta 45 mrad en el canal 1. Probablemente es acoplamiento capacitivo del cuerpo (a confirmar).
+- Se separan las dos direcciones por mínimos cuadrados en cada instante. Así quedan 48 escalones limpios, contra 12 con el criterio de ayer.
+- Se descartaron los escalones dudosos: muy cortos o con la perturbación todo el tiempo. Quedan 34 escalones con foto.
+- Nivel de las 111 fotos, automático. El cm se reconoce por los números impresos en la regla. La dispersión de una lectura es 0,14 mm.
+- Resultado: la curvatura sigue con la cámara a la altura del menisco, así que es de los sensores y no de la lectura del nivel.
+  - De 30 a 70 mm la pendiente cae 17 / 23 / 17 % (canales 1/2/3). Ayer: 25 / 30 / 16 %.
+  - Con una parábola, el residuo es 0,4 / 0,3 / 0,4 mm.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_02/calibracion_0212_p.png]]
+- En la región de fases del manuscrito la recta alcanza: residuo de 0,16 / 0,18 / 0,17 mm.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_02/calibracion_ventana_manuscrito_0212_p.png]]
+- Escalones sobre la señal de nivel sin la perturbación (en rojo, los descartados) y la perturbación debajo:
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_02/sensores_calibrados_nuevoo_escalones_L.png]]
+- Comparación con ayer (pendiente local a 50 mm): hoy da 0,80 / 0,90 / 0,90 de lo de ayer.
+  - Los canales 2 y 3 bajaron juntos (su cociente no cambió). Puede ser la escala de los incrementos de ayer (paralaje con el celular fijo) o la temperatura del agua.
+  - El canal 1 cambió además respecto de los otros dos.
+- La carpeta Calibración sensores/ quedó separada en Intento 1, 2 y 3.
