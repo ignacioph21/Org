@@ -180,3 +180,24 @@
 - Figuras: esquema (Fig. 1a) con α = 2°, h_0, cotas 100/20/15 cm, escala vertical parada y recuadro "field of view" de 50 cm entre S2 y S3 (ilustrativo; revisar al elegir el video de la Fig. 2). Render (Fig. 1b) con el acrílico y el agua más visibles hasta tener uno nuevo de Fusion (otros materiales y la cámara).
 - PDF provisorio en una columna, 11 pt e interlineado 1,1. Emacs: SPC m i (cita y copia al .bib local), SPC m b (compila).
 - Pendientes: `\todo` de la geometría y de la duración de las mediciones; subsección Wave generation; epígrafe de la Fig. 1; checklist final local en Pruebas.
+
+** [13:00] Rampa, quiebre rampa → plateau y FOV de Dia_2_Ola_36/37 (Cuarta iteración, Día 6)
+- El quiebre se ve solo en Ola_37, a 25,5 mm del borde izquierdo del cuadro (ΔBIC 338 contra una recta). h_plateau = 4,56 ± 0,45 mm, así que el nivel es 5,62 cm; coincide con las fotos de la regla.
+- Ola_36 queda ubicada por los dos tornillos del riel (245,9 mm en las dos tomas): FOV de 54 a 501 mm del quiebre, hacia la paleta. Ola_37 va de −26 a 525 mm.
+- Rotura de la 36: 390 ms, cara empinada a 311 mm del quiebre. La 37: 588 ms, a 279 mm.
+- Esquema con los FOV: Día 6/Figuras/esquema_fov_36_37.png. Videos crudos con la rampa marcada: Día 6/Videos/crudo_rampa/.
+- La posición absoluta del quiebre en la cuba sigue siendo un supuesto (rampa 99 cm + 1.ª playa 18 cm).
+
+** [17:20] Quiebre de la 37: la línea del plateau en la fila 264
+- Applet nuevo (Cuarta iteración/Día 6/Códigos/ajustar_rampa.py): imagen promedio del video con la rampa, el nivel, los tornillos y un quiebre de prueba que se mueve.
+- El usuario marcó dos líneas con pendientes distintas en la 37. La horizontal está en la fila 264 (mi detección automática la ponía ~5 px más abajo).
+- El cruce con la rampa queda en la col 197, a 106 mm del borde izquierdo de la 37 y 87 mm antes del tornillo 1. Concuerda con Dia_2_h20_2 (97 mm).
+- FOV de la 36: −26 a 420 mm del quiebre. Pendiente: esa h (7,7 mm) da un nivel de ~5,9 cm, contra ~5,6 de la regla. El esquema y los videos todavía tienen el quiebre viejo.
+
+** [17:25] Integral acumulada de |z|^p P(z) (S3, JONSWAP)
+- Tercera iteración/Día 14/Figuras del manuscrito/Figuras/extra_pdf_pesadas_integral.pdf.
+- A τ = 1/2f_ν, δη < 0 aporta el 4 % de ⟨|z|^6⟩; a 1/2f_m, el 26 %.
+- El usuario: en la escala más larga parecieran faltar datos. Pensarlo y volver a considerar medir durante mucho tiempo.
+
+** [17:30] Cierre del día
+Mañana se continúa: decidir el quiebre (y rehacer el esquema y los videos con él), y estimar cuánto tiempo de medición haría falta para la escala larga.
