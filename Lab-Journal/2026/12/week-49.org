@@ -160,3 +160,23 @@
 ** [09:30] Cierre (el usuario pasa al manuscrito)
 - Pendientes: video entero de la Ola_45; iluminación (parpadeo, reflejos, empañado); texto del apéndice con FA_sensor_lineal.
 - Para leer cómo cuentan la sección experimental: Ruessink et al. 2013 (GLOBEX), Redor et al. 2021 (PRF), Mase & Kirby 1992; falta abrir el informe Hydralab de GLOBEX (Michallet).
+** [11:30] Forzado "JONSWAP": cómo presentarlo (charla en esta sesión; sigue en la del paper)
+- La curva de JONSWAP 3.95 (y del tramo "Bonneton h20" del barrido del Día 2: es la misma) se diseñó para 20 cm en la paleta (Biésel a 20 cm) y se usó a ~4 cm: el η que genera la paleta no tiene forma JONSWAP.
+- Medido en S1 (sesión del paper): pico ancho, f_p = 1,53 Hz, T_m−1,0 = 0,68 s, H_m0 = 5,2 mm, ξ₀ ≈ 0,41. No decir "no depende del forzado": f_ν de S3 cambia con el forzado.
+- Descartado: "banda angosta", "escalado de vN03", Biésel en el texto principal. "Target spectrum" tampoco convence al usuario.
+- Propuesta: definir el forzado por la señal fija de la paleta, "synthesized from a JONSWAP spectrum", igual en todos los niveles del barrido (la profundidad es lo único que cambia); condiciones incidentes medidas en S1 por nivel.
+** [12:00] Batería del manuscrito para Bonneton_h3_5_395 (Tercera iteración, Día 18)
+- La JONSWAP bien escalada (curva para 3,5 cm, mismo nivel 3,95) corrida con las versiones finales de los códigos (`Por figura/`): `Tercera iteración/Día 18/Batería Bonneton_h3_5_395/`. Va en la Tercera porque los datos son de ahí.
+- S3, contra JONSWAP 3.95: f_ν 3,77 vs 4,35 Hz; f_m 2,29 vs 1,35 Hz; R_B 65 vs 127; H_c 3,36 vs 4,90 mm; rango 133–218 vs 115–371 ms.
+- Recuadros de la Fig. 6 provisorios (automáticos); ventana de la Fig. 4 sin elegir.
+- *Decisión*: la medición principal sigue siendo JONSWAP 3.95 (comparte la señal con el barrido); h3_5_395 queda como control.
+** [16:25] Paper: arranque de la escritura del setup (sesión del paper)
+- Título candidato en main.tex: "A laboratory-scale setup for spilling breakers: testing inner-surf-zone spectra and intermittency" (gusta, no definitivo).
+- Enfoque: setup de laboratorio que genera spilling (con los caveats de escala) y por eso sirve para testear la ISZ (espectro de Bonneton, intermitencia). No es "comparación con canales grandes".
+- Convenciones: "we" activa para decisiones y pasiva para lo rutinario; pasado para lo hecho, presente para hechos y lo que muestra el paper. Término único: *probe* (no *sensor*). h_0 = profundidad al final del canal. Setup único (la cámara solo ilustra).
+- Escrito y corregido, parte a parte: primer párrafo (canal, agua, batimetría), sondas (lock-in, 2 kHz, ruido) y cámara (Photron SA3, solo cualitativa; análisis cuantitativo "mainly" con las sondas).
+- Ruido de las sondas (calibración del Día 1, agua quieta): total S1/S2/S3 = 0,037/0,154/0,098 mm rms; por debajo de 20 Hz, 0,016/0,023/0,037 mm.
+- PSD de S1: no tiene forma JONSWAP (pico ancho 1,1–2,0 Hz, H_m0 = 5,2 mm); se presenta con descriptores sin modelo. Un referee independiente marcó afirmaciones a evitar ("therefore", "well described", "incident").
+- Figuras: esquema (Fig. 1a) con α = 2°, h_0, cotas 100/20/15 cm, escala vertical parada y recuadro "field of view" de 50 cm entre S2 y S3 (ilustrativo; revisar al elegir el video de la Fig. 2). Render (Fig. 1b) con el acrílico y el agua más visibles hasta tener uno nuevo de Fusion (otros materiales y la cámara).
+- PDF provisorio en una columna, 11 pt e interlineado 1,1. Emacs: SPC m i (cita y copia al .bib local), SPC m b (compila).
+- Pendientes: `\todo` de la geometría y de la duración de las mediciones; subsección Wave generation; epígrafe de la Fig. 1; checklist final local en Pruebas.
