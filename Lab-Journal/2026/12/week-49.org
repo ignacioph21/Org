@@ -141,3 +141,22 @@
   - definir la iluminación: parpadeo, reflejos y empañado;
   - texto del apéndice con FA_sensor_lineal.
 - Idea para mañana: en un Δt chico, moverse con la ola (en su sistema de referencia queda quieta) y promediar esos cuadros para tener bien definido el perfil.
+* 2026-12-03
+** [09:00] Video entero de la Ola_45: no terminó
+- El log se corta en el cuadro 225 de 565 (12:01 del 02/12) y el proceso ya no corre: el video limpio quedó a medias y el sin fondo no se hizo.
+- Sigue pendiente; si se relanza, con nohup (~22 min).
+** [09:15] Frente de la Ola_45 en el sistema de la ola (Quinta iteración, Día 3)
+- Idea de ayer: 5 cuadros (35–39, t = 70–78 ms), solo la banda de la ola, alineados por correlación y promediados.
+  - Cada cuadro: parpadeo, grano fijo y bandas restados.
+  - Corrimientos de 10,3 px por cuadro, r ≈ 0,97; en 8 ms la forma no cambia por encima del ruido.
+- Escala del damero de esta toma: 10,44 px/mm (0,1 mm por píxel). La ola va a 49,4 cm/s.
+- Las ondulaciones están en el borde de abajo de la línea oscura (menisco en la pared de adelante):
+  - tres crestas a −12,4, −9,0 y −5,1 mm de la cresta, de 55, 112 y 241 µm (incerteza ~15 µm): crecen hacia la cresta;
+  - λ ≈ 3,4–3,9 mm.
+- Cuenta rápida, a confirmar: para que una capilar de 3,6 mm quede quieta respecto de la cresta hace falta una corriente superficial de ~13 cm/s en la cara del frente. Compatible con capilares parásitas.
+- Ojo: es el menisco en la pared, no la superficie en el plano medio.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_03/Dia_4_Ola_45_perfil_frente_c37_N5.png]]
+** [09:30] Cierre (el usuario pasa al manuscrito)
+- Pendientes: video entero de la Ola_45; iluminación (parpadeo, reflejos, empañado); texto del apéndice con FA_sensor_lineal.
+- Para leer cómo cuentan la sección experimental: Ruessink et al. 2013 (GLOBEX), Redor et al. 2021 (PRF), Mase & Kirby 1992; falta abrir el informe Hydralab de GLOBEX (Michallet).
