@@ -232,3 +232,10 @@ Mañana se continúa: decidir el quiebre (y rehacer el esquema y los videos con 
 - Test de solo lectura listo: Tercera iteración/Día 19/Códigos/linrs_ping.py. Antes hay que deshabilitar brltty y agregar el usuario a dialout.
 ** [16:45] Cierre del día
 - Pendiente: probar el cable o correr el test en la compu de Windows con puertos serie; prueba en seco del doble buffer.
+** [19:40] Perfiles η(x) de la Ola_36 en el tiempo (Cuarta iteración, Día 7)
+- Video del 25/11 (Dia_2_Ola_36), η desde la línea de contacto corregida, espejada: la ola viaja hacia la derecha.
+- Perfiles cada 30 ms entre 60 y 870 ms; en negro, la rotura (390 ms: pendiente > 1 delante de la cresta, sostenida 20 ms).
+- En gris, el inicio del plateau (x' = 41,1 cm, por el ajuste del modelo STL de la rampa). S3 está en x' ≈ 28,1 cm: 13 cm antes del plateau, según la medición del 13/10.
+- Misma sesión: figura espaciotemporal para el manuscrito (F_espaciotemporal_36), con recortes del video y un zoom a la cresta.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_04/perfiles_36.png]]
