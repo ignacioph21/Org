@@ -201,3 +201,34 @@
 
 ** [17:07] Cierre del día
 Mañana se continúa: decidir el quiebre (y rehacer el esquema y los videos con él), y estimar cuánto tiempo de medición haría falta para la escala larga.
+
+* 2026-12-04
+** [14:30] Convergencia de las S_p en todo el rango de saturación (S3, JONSWAP; Tercera iteración, Día 19)
+- F_p(Z, τ) = ∫_0^Z |z|^p P(z) dz / ⟨|z|^p⟩ para 40 τ entre 1/2f_ν = 115 ms y 1/2f_m = 371 ms, en colormap (p = 1…6), y lo que falta (1 − F_p) en log.
+- PDF de los incrementos en log contra τ: la cola es asimétrica (z mín ≈ −3,1 a −3,4; z máx ≈ +4,1 a +5,0).
+- Desde τ ≈ 280 ms aparece UN evento aislado: |z| máx salta de 4,1 a 4,6 y llega a pesar el 10 % de ⟨|z|^6⟩ (2 eventos más allá de Z_90).
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_04/mapa_resto_log.png]]
+#+ATTR_ORG: :width 500
+[[file:../../../Assets/2026/12/Day_04/mapa_pdf_log.png]]
+** [15:45] Exponentes locales ζ_p(τ) y hasta dónde converge
+- Criterio: converge si el evento independiente más grande aporta < 5 % del momento y hay ≥ 5 eventos más allá de Z_90.
+- p ≤ 4 convergen en todo el rango; p = 5 hasta 330 ms; p = 6 hasta 278 ms (25 % antes de 1/2f_m).
+- ζ_6 local plano en 170–245 ms (0,39–0,43 ± 0,08); desde ~250 ms el error se triplica por el evento aislado.
+#+ATTR_ORG: :width 600
+[[file:../../../Assets/2026/12/Day_04/exponentes_locales.png]]
+** [16:00] Medición larga (~2 h): planificación
+- Con 2 h, a 340–371 ms se pasaría de 1 a ~14 eventos con |z| > 4 (a 200 ms, de 4 a ~56).
+- La JONSWAP principal es UNA curva determinística (seed 1, DAS, 640 s, 16 000 puntos, dt 0,04 s): repetirla en loop no da eventos nuevos.
+- Lo leído en los manuales:
+  - E1100: máx. 99 curvas y 16 000 puntos en total (el usuario confirma: entra una sola de 16 000).
+  - Streaming de posiciones: exige un período de 2–5 ms, inviable por RS232.
+  - Posición analógica: 10 bit; el AFG llega a 131 072 puntos y ≤ 1000 s.
+  - El driver Linux de la DAQ no tiene waveforms de DAC.
+- Plan preferido: doble buffer, dos curvas de 8000 puntos (320 s) alternadas por la Command Table, y el PC reescribe la que no corre con LinRS (Curve Configuration, que no son motion commands). Señal: una sola realización JONSWAP de 2 h cortada en tramos que empalman. A probar en seco.
+- Respaldo: corridas de 640 s con semillas distintas, automatizadas por LinRS (~2,6 h sin reposos).
+** [16:35] Cable HL-340 (CH340, USB–RS232)
+- Enchufado en la notebook (dos puertos, sin nada del otro lado): no aparece ni en lsusb ni en el kernel. Probarlo en otra máquina; quizás esté fallado.
+- Test de solo lectura listo: Tercera iteración/Día 19/Códigos/linrs_ping.py. Antes hay que deshabilitar brltty y agregar el usuario a dialout.
+** [16:45] Cierre del día
+- Pendiente: probar el cable o correr el test en la compu de Windows con puertos serie; prueba en seco del doble buffer.
