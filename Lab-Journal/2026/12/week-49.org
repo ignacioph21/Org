@@ -250,3 +250,32 @@ Mañana se continúa: decidir el quiebre (y rehacer el esquema y los videos con 
 [[file:../../../Assets/2026/12/Day_04/manuscrito_fig2_espaciotemporal.png]]
 #+ATTR_ORG: :width 700
 [[file:../../../Assets/2026/12/Day_04/manuscrito_fig3_spilling.png]]
+** [20:30] Ola_36: espectros y balance de energía (Cuarta iteración, Día 7)
+- Espectros desde el espaciotemporal corregido (Hann): E(κ, t) con Δκ = 0,022 1/cm y E(f, x) con Δf = 0,86 Hz.
+  - El espacial se ensancha hasta la rotura (~0,7 1/cm, λ ≈ 1,4 cm, a 390–450 ms) y después pierde el κ alto.
+  - El temporal se ensancha con x hasta ~40 Hz cerca de S3 y se angosta hacia el plateau.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_04/espectros_36.png]]
+- Balance con la η corregida: entran 0,126 J/m y se disipan 0,068 J/m (54 %), igual que con la η sin corregir.
+  - Antes de la rotura: 0,013 J/m (la fricción laminar explica 0,004).
+  - Después: 0,056 J/m; el bore integrado da 0,055 J/m.
+  - Con tan poca energía y una sola ola, sigue siendo poco concluyente.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_04/energia_Dia_2_Ola_36_corr.png]]
+** [20:30] Figura de las partes del frente sobre la Ola_45, archivo 61 (Quinta iteración, Día 4)
+- Rótulos de Liu & Duncan (2006): back, maximum elevation, bulge, toe y capillary waves, más el still water level y una barra de 2 cm.
+- Flechas puestas a mano con un applet (ajustar_flechas_45.py) y grano bajado con NLM. Aprobada.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_04/F_partes_ola_45_c61.png]]
+** [20:30] Ola_46: espaciotemporal y perfiles (Quinta iteración, Día 4)
+- Réplica de F_espaciotemporal_36 para Dia_4_Ola_46: escala de 4,05 px/mm (damero), línea de contacto por camino de costo mínimo.
+- Rotura a ojo en el archivo 157 (312 ms): ahí se ve claro el spilling. Parece romper justo antes de entrar al campo. La pendiente máxima es 0,97, así que el criterio geométrico de la 36 no se cumple.
+- Detección: delante del frente y en la espalda hay una franja gris (¿pared mojada?) arriba de la línea oscura. Se forzó a seguir la línea oscura.
+  - Quedan escalones de 0,5–1 mm en la espalda. El de x ≈ 3,4 cm es fijo: viene de la pared.
+  - Se deja así.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_04/F_espaciotemporal_46.png]]
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_04/perfiles_46.png]]
+** [20:30] Cierre de la noche
+- Pendientes: los escalones de la espalda de la 46 (si hace falta), las dos líneas delante de la ola rota de la 36 y pasar las figuras al PDF del manuscrito.
