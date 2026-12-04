@@ -239,3 +239,14 @@ Mañana se continúa: decidir el quiebre (y rehacer el esquema y los videos con 
 - Misma sesión: figura espaciotemporal para el manuscrito (F_espaciotemporal_36), con recortes del video y un zoom a la cresta.
 #+ATTR_ORG: :width 700
 [[file:../../../Assets/2026/12/Day_04/perfiles_36.png]]
+** [20:15] Manuscrito: figuras nuevas de la ola al romper y field of view
+- Reemplazan al collage del video del 24/08 con los perfiles y la rampa (la versión vieja quedó en Pruebas):
+  - espaciotemporal de la Ola_36 con 6 cuadros (cada 120 ms; rotura a 390 ms);
+  - estructura del frente en spilling sobre un cuadro de la Ola_45 (nomenclatura de Liu & Duncan 2006).
+- Datos a subir (Zenodo): η(x, t) de la Ola_36 y solo los 8 cuadros crudos que usan las figuras (7 de la 36, incluido el de agua quieta, y 1 de la 45), en TIFF de 16 bits.
+- Esquema del montaje: el field of view real va de 57,9 a 102,5 cm del pie de la rampa (44,7 cm de ancho). Pasa 16,5 cm de S3 y llega al inicio del plateau. Abarca parte de la rampa.
+- Pendiente: corregir en el setup el "between S2 and S3" de la cámara rápida.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_04/manuscrito_fig2_espaciotemporal.png]]
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_04/manuscrito_fig3_spilling.png]]
