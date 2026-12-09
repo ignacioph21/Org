@@ -88,3 +88,8 @@ sin LinMot Talk, para la medición larga con doble buffer.
     velocidad, y solo el último tramo vuelve a 0.
 - Quedaron en RAM las curvas y la tabla de prueba. La FLASH no se tocó: apagar y prender restaura todo. Igual, al cerrar se
   restaura desde el respaldo.
+- *Ventana de monitor en la compu de Windows, 10:40* (captura del usuario, al terminar la prueba). Arriba, el estado del motor;
+  después, el botón PARAR (también Espacio, Esc o Enter) y el panel de curvas, que el controlador alimenta mientras corre.
+  Abajo, el log del servidor. Pendiente: agrandar el gráfico con escala automática, y botones de home manual y de "correr
+  curva cargada" que el servidor ejecute localmente, sin la latencia del túnel.
+[[file:../../../Assets/2026/12/Day_09/monitor_drive_1040.png]]

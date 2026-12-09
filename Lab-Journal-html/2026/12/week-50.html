@@ -17,31 +17,31 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org813580a">Referencias</a></li>
-<li><a href="#orgb61e1bf">2026-12-09</a>
+<li><a href="#org9250623">Referencias</a></li>
+<li><a href="#orga89c816">2026-12-09</a>
 <ul>
-<li><a href="#orgf2138fb">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</a></li>
-<li><a href="#org10bb62a">[09:55] Homing por LinRS y sesión de control con watchdog</a></li>
-<li><a href="#org08dd789">[10:40] Doble buffer en tiempo real con el drive LinMot: funciona</a></li>
+<li><a href="#org2b01942">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</a></li>
+<li><a href="#orga0581cf">[09:55] Homing por LinRS y sesión de control con watchdog</a></li>
+<li><a href="#orgd15c600">[10:40] Doble buffer en tiempo real con el drive LinMot: funciona</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org813580a" class="outline-2">
-<h2 id="org813580a">Referencias</h2>
-<div class="outline-text-2" id="text-org813580a">
+<div id="outline-container-org9250623" class="outline-2">
+<h2 id="org9250623">Referencias</h2>
+<div class="outline-text-2" id="text-org9250623">
 <div class="csl-bib-body">
 </div>
 </div>
 </div>
-<div id="outline-container-orgb61e1bf" class="outline-2">
-<h2 id="orgb61e1bf">2026-12-09</h2>
-<div class="outline-text-2" id="text-orgb61e1bf">
+<div id="outline-container-orga89c816" class="outline-2">
+<h2 id="orga89c816">2026-12-09</h2>
+<div class="outline-text-2" id="text-orga89c816">
 </div>
-<div id="outline-container-orgf2138fb" class="outline-3">
-<h3 id="orgf2138fb">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</h3>
-<div class="outline-text-3" id="text-orgf2138fb">
+<div id="outline-container-org2b01942" class="outline-3">
+<h3 id="org2b01942">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</h3>
+<div class="outline-text-3" id="text-org2b01942">
 <p>
 Carpeta nueva <code>Control del drive/</code>, al nivel de las iteraciones, con README propio. Objetivo: controlar el E1100 desde Python
 sin LinMot Talk, para la medición larga con doble buffer.
@@ -75,9 +75,9 @@ bit 0 del control word.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org10bb62a" class="outline-3">
-<h3 id="org10bb62a">[09:55] Homing por LinRS y sesión de control con watchdog</h3>
-<div class="outline-text-3" id="text-org10bb62a">
+<div id="outline-container-orga0581cf" class="outline-3">
+<h3 id="orga0581cf">[09:55] Homing por LinRS y sesión de control con watchdog</h3>
+<div class="outline-text-3" id="text-orga0581cf">
 <ul class="org-ul">
 <li><b>Homing por LinRS (09:35):</b> control word 0x0000 → 0x083F → 0x003F. Tardó 3,3 s y quedó <i>Homed</i>, sin errores.
 <ul class="org-ul">
@@ -97,9 +97,9 @@ botón PARAR, y apertura y cierre automáticos de la ventana. Cada lectura de es
 </ul>
 </div>
 </div>
-<div id="outline-container-org08dd789" class="outline-3">
-<h3 id="org08dd789">[10:40] Doble buffer en tiempo real con el drive LinMot: funciona</h3>
-<div class="outline-text-3" id="text-org08dd789">
+<div id="outline-container-orgd15c600" class="outline-3">
+<h3 id="orgd15c600">[10:40] Doble buffer en tiempo real con el drive LinMot: funciona</h3>
+<div class="outline-text-3" id="text-orgd15c600">
 <ul class="org-ul">
 <li><b>Antes de escribir nada en el drive: relevamiento y respaldo completos, solo lectura.</b> Quedaron en
 <code>Control del drive/respaldo_drive_2026-12-09/</code>. Contenido del drive:
@@ -147,7 +147,7 @@ Se resuelve reemplazando la tabla por entradas de &ldquo;fin&rdquo; antes de rec
 </ul></li>
 </ul>
 
-<div id="orga230434" class="figure">
+<div id="org141ab95" class="figure">
 <p><img src="../../../Assets/2026/12/Day_09/doble_buffer_1036.png" alt="doble_buffer_1036.png" />
 </p>
 </div>
@@ -162,7 +162,16 @@ velocidad, y solo el último tramo vuelve a 0.</li>
 </ul></li>
 <li>Quedaron en RAM las curvas y la tabla de prueba. La FLASH no se tocó: apagar y prender restaura todo. Igual, al cerrar se
 restaura desde el respaldo.</li>
+<li><b>Ventana de monitor en la compu de Windows, 10:40</b> (captura del usuario, al terminar la prueba). Arriba, el estado del motor;
+después, el botón PARAR (también Espacio, Esc o Enter) y el panel de curvas, que el controlador alimenta mientras corre.
+Abajo, el log del servidor. Pendiente: agrandar el gráfico con escala automática, y botones de home manual y de &ldquo;correr
+curva cargada&rdquo; que el servidor ejecute localmente, sin la latencia del túnel.</li>
 </ul>
+
+<div id="org812f2f8" class="figure">
+<p><img src="../../../Assets/2026/12/Day_09/monitor_drive_1040.png" alt="monitor_drive_1040.png" />
+</p>
+</div>
 </div>
 </div>
 </div>
