@@ -17,29 +17,30 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgaaaa4c3">Referencias</a></li>
-<li><a href="#org7dbc800">2026-12-09</a>
+<li><a href="#org121a00c">Referencias</a></li>
+<li><a href="#orge0fbb4f">2026-12-09</a>
 <ul>
-<li><a href="#org28025fe">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</a></li>
+<li><a href="#orga1d57d5">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</a></li>
+<li><a href="#org611e1d9">[09:55] Homing por LinRS y sesión de control con watchdog</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgaaaa4c3" class="outline-2">
-<h2 id="orgaaaa4c3">Referencias</h2>
-<div class="outline-text-2" id="text-orgaaaa4c3">
+<div id="outline-container-org121a00c" class="outline-2">
+<h2 id="org121a00c">Referencias</h2>
+<div class="outline-text-2" id="text-org121a00c">
 <div class="csl-bib-body">
 </div>
 </div>
 </div>
-<div id="outline-container-org7dbc800" class="outline-2">
-<h2 id="org7dbc800">2026-12-09</h2>
-<div class="outline-text-2" id="text-org7dbc800">
+<div id="outline-container-orge0fbb4f" class="outline-2">
+<h2 id="orge0fbb4f">2026-12-09</h2>
+<div class="outline-text-2" id="text-orge0fbb4f">
 </div>
-<div id="outline-container-org28025fe" class="outline-3">
-<h3 id="org28025fe">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</h3>
-<div class="outline-text-3" id="text-org28025fe">
+<div id="outline-container-orga1d57d5" class="outline-3">
+<h3 id="orga1d57d5">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</h3>
+<div class="outline-text-3" id="text-orga1d57d5">
 <p>
 Carpeta nueva <code>Control del drive/</code>, al nivel de las iteraciones, con README propio. Objetivo: controlar el E1100 desde Python
 sin LinMot Talk, para la medición larga con doble buffer.
@@ -70,6 +71,28 @@ bit 0 del control word.</li>
 <li>Homing.</li>
 <li>Curvas en RAM y prueba en seco del doble buffer.</li>
 </ol></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org611e1d9" class="outline-3">
+<h3 id="org611e1d9">[09:55] Homing por LinRS y sesión de control con watchdog</h3>
+<div class="outline-text-3" id="text-org611e1d9">
+<ul class="org-ul">
+<li><b>Homing por LinRS (09:35):</b> control word 0x0000 → 0x083F → 0x003F. Tardó 3,3 s y quedó <i>Homed</i>, sin errores.
+<ul class="org-ul">
+<li>Al quedar habilitado, <b>la Command Table arrancó sola la curva cargada</b>. El motor tuvo que frenarse con urgencia: se cortó
+la corriente con control word 0x0000.</li>
+<li>Pendiente: revisar el arranque automático de la CT antes de volver a habilitar.</li>
+</ul></li>
+<li><b>Sesión de control nueva:</b> un servidor en la compu de Windows tiene el puerto serie. Vive solo mientras dura la sesión SSH;
+nada arranca con la compu.
+<ul class="org-ul">
+<li>Tiene un <b>watchdog</b>: si el motor está habilitado y la notebook deja de hablar 2 s o se desconecta, corta la corriente.</li>
+<li>Se abre una ventana de monitor en Windows, con el estado del motor y un botón PARAR (también Espacio o Esc).</li>
+<li>Hay un acceso directo &ldquo;PARAR MOTOR&rdquo; en el escritorio.</li>
+</ul></li>
+<li><b>Pruebas sin mover el motor, todas OK:</b> watchdog por silencio (corta a los 2 s), watchdog por desconexión (inmediato),
+botón PARAR, y apertura y cierre automáticos de la ventana. Cada lectura de estado tarda ~0,5 s.</li>
 </ul>
 </div>
 </div>

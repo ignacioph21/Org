@@ -30,3 +30,15 @@ sin LinMot Talk, para la medición larga con doble buffer.
   1. Write Control Word 0x0000 (sale del lock) → 0x003F (habilita).
   2. Homing.
   3. Curvas en RAM y prueba en seco del doble buffer.
+** [09:55] Homing por LinRS y sesión de control con watchdog
+- *Homing por LinRS (09:35):* control word 0x0000 → 0x083F → 0x003F. Tardó 3,3 s y quedó /Homed/, sin errores.
+  - Al quedar habilitado, *la Command Table arrancó sola la curva cargada*. El motor tuvo que frenarse con urgencia: se cortó
+    la corriente con control word 0x0000.
+  - Pendiente: revisar el arranque automático de la CT antes de volver a habilitar.
+- *Sesión de control nueva:* un servidor en la compu de Windows tiene el puerto serie. Vive solo mientras dura la sesión SSH;
+  nada arranca con la compu.
+  - Tiene un *watchdog*: si el motor está habilitado y la notebook deja de hablar 2 s o se desconecta, corta la corriente.
+  - Se abre una ventana de monitor en Windows, con el estado del motor y un botón PARAR (también Espacio o Esc).
+  - Hay un acceso directo "PARAR MOTOR" en el escritorio.
+- *Pruebas sin mover el motor, todas OK:* watchdog por silencio (corta a los 2 s), watchdog por desconexión (inmediato),
+  botón PARAR, y apertura y cierre automáticos de la ventana. Cada lectura de estado tarda ~0,5 s.
