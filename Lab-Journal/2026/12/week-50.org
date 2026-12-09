@@ -252,3 +252,16 @@ sin LinMot Talk, para la medición larga con doble buffer.
 - *Pendientes (10/12):* convergencia de las 2 h y del tramo con cinta; ζ_6 del 13/10 contra el de 2 h; decidir amplitud libre;
   si hace falta, medir de nuevo con el segmento de la rampa fijo (próxima oportunidad: 10/12 a la mañana); peso de =~/Org=
   frente a GitHub Pages; pasar los .bin al HDD. Análisis y figuras en =Sexta iteración/Día 1/= (README, =Figuras/=).
+
+** [18:40] S_p de 2 a 6 puntos de la medición de 2 h y escalas chicas
+- S_p de 3–6 puntos calculadas y guardadas (=Sexta iteración/Día 1/Mediciones analizadas/sp_npuntos_2h.npz=, junto con
+  =sp_2h.npz= de 2 puntos), para las 2 h y el 13/10.
+- *Escalas grandes (ajuste lineal 110–500 ms, misma ventana para las dos):* 2 h ζ_2…ζ_6 = 0,46 / 0,45 / 0,39 / 0,28; 13/10
+  0,54 / 0,57 / 0,55 / 0,57. En las 2 h las S_p se curvan dentro de la ventana; los ζ_p de 2 puntos decrecen con p (efecto de τ
+  finito: identidad ∂ζ_p/∂p = ∂⟨ln|δη|⟩_p/∂ln τ, ver Día 9 del 2/11). A verificar con J_2(τ) de los frentes grandes.
+- *Escalas chicas (20–50 ms, debajo de 1/2f_ν):* no hay saturación; el modelo empírico de Falcon ζ_p = c1 p − c2² p² ajusta
+  todos los n con R² ≥ 0,998. Con 5 puntos (el δ^(4) de Falcon): c1 = 1,90 / 1,92 y c2 = 0,34 / 0,28 (2 h / 13/10), contra
+  c1 = 2 y c2 = 0,23 de Ricard & Falcon (2023). Las dos mediciones casi iguales.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_09/zeta_npuntos_20_50_1900.png]]
+- Idea del usuario: lo raro de las escalas grandes podrían ser las ondas reflejadas (hacen falta ≥ 2 sensores para separarlas).
