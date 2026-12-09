@@ -93,3 +93,162 @@ sin LinMot Talk, para la medición larga con doble buffer.
   Abajo, el log del servidor. Pendiente: agrandar el gráfico con escala automática, y botones de home manual y de "correr
   curva cargada" que el servidor ejecute localmente, sin la latencia del túnel.
 [[file:../../../Assets/2026/12/Day_09/monitor_drive_1040.png]]
+** [11:05] Doble buffer continuo: el drive reproduce las curvas 0,78 % más lento
+- *Prueba (=doble_buffer_continuo.py=, 11:04):* una señal larga, suma de 4 senos de 0,47–2,11 Hz y ≤ 10 mm pp, cortada en
+  tramos de 8 s. Los tramos empalman en pleno movimiento y solo el último vuelve a 0. La CT alterna la curva A y la B, que
+  son relativas a la posición actual.
+- *Resultado:* las uniones entre curvas no muestran saltos. Pero el seguimiento se fue atrasando tramo a tramo (+41, +112,
+  +169, +231 y +250 ms), y a los 38 s el controlador cortó porque la posición ya se apartaba 0,88 mm de lo esperado.
+- *Causa:* el drive reproduce las curvas un *0,78 % más lento* que lo que dice el info block (factor 1,0078 ≈ 1 + 1/128).
+  - Desde entonces los controladores tienen =--escala 1.0078=.
+  - Consecuencia probable para las corridas viejas con LinMot Talk: la h20 se habría forzado con un Tp efectivo de 1,077 s y
+    no de 1,069 s. Hay que confirmarlo con una medición.
+[[file:../../../Assets/2026/12/Day_09/doble_buffer_continuo_1104.png]]
+** [11:40] Forzado JONSWAP tipo h20 de 2 h para el doble buffer: señal, controlador y pruebas en seco
+- *Señal (=senal_jonswap_larga.py=):* una sola realización JONSWAP de 118 min (semilla 1), con el mismo tipo que la h20.
+  - Parámetros: vN03-C3 escalado a h = 20 cm, Tp 1,069 s, Hm0 42,9 mm, γ 3,3, banda 0,5–3 fp, transferencia de Biésel, centro
+    en 55 mm y rampas de 10 s.
+  - El generador reproduce el CSV de la h20 original con diferencias ≤ 5·10⁻⁸ mm.
+  - Se corta en *24 tramos de 7340–7474 puntos* (~5 min, la mitad del bloque central de la h20). Las uniones caen en puntos
+    de retorno de la paleta (|v| ≤ 2,2 mm/s).
+  - Recorrido de 0 a 102,5 mm, |v| ≤ 274 mm/s, |a| ≤ 1,96 m/s². Con la escala del drive dura 119,3 min.
+  - Archivo: =Control del drive/senales/jonswap_h20_118min_seed_1_24tramos.npz=.
+[[file:../../../Assets/2026/12/Day_09/jonswap_h20_2h_24tramos.png]]
+- *Controlador (=doble_buffer_jonswap.py=):*
+  - Durante la corrida ajusta en línea el desfase de tiempo y el corrimiento de posición.
+  - Corta si la posición se aparta más de 3 mm, si un tramo no llega a escribirse a tiempo, o si hay un error o se sale
+    del rango.
+  - Al final analiza tramo por tramo y las uniones.
+  - Se probó primero con un drive simulado (=simulador_drive.py=), que ya no publica en la ventana real.
+- *Pruebas en seco con el drive real:*
+  - 11:20: el "Add Curve" de la curva B dio comm state *0xD1*, que no está documentado.
+  - Sondeos de memoria con la memoria recién limpia: entran ~65 300 bytes (4 por punto + 70 por info block). Borrar y
+    agregar recupera el lugar.
+  - 11:27, tras borrar todo y recargar la UN: los tramos 0 y 1 (7444 y 7355 puntos) se escribieron en ~100 s y se
+    releyeron idénticos en ~90 s.
+** [13:10] Seno de prueba: el drive no deja reescribir curvas con la CT en marcha → reescritura en el lugar
+- *Prueba (13:10, pedida por el usuario):* seno de 1 Hz y 10 mm pp, entre 0 y +10 mm desde el home, con
+  =doble_buffer_continuo.py= (tramos de 8 s y la escala de 1,0078 ya corregida).
+  - El homing y los tramos 0 y 1 anduvieron bien: desfase de +17 ms y rms de 0,08 mm.
+  - A los 8,7 s, al borrar la curva A y volver a crearla con el tramo 2 mientras corría la B, el drive volvió a dar
+    *0xD1* en "Add Curve".
+  - Parada limpia: corriente cortada, CT en "fin" y Run Mode 5 restaurado. La paleta quedó en +9,7 mm.
+[[file:../../../Assets/2026/12/Day_09/seno_prueba_1310.png]]
+- *Diagnóstico:* con una curva en uso, o ya ejecutada, el drive no recupera el lugar de lo que se borra. Solo usa lo libre
+  al final de la memoria.
+  - A las 11:04 el mismo esquema anduvo porque la memoria estaba casi vacía.
+  - A las 13:10 venía casi llena con los tramos de la prueba en seco.
+  - *La corrida de 2 h tal como estaba habría cortado en el tramo 2* (~5 min). El simulador y la prueba en seco no lo vieron
+    porque suponían que el lugar se recupera, y en seco el drive sí lo recupera.
+- *13:13: el usuario apagó el drive y pasó S3.4 a Off para usar LinMot Talk.* Anda bien: al prender, la RAM vuelve a lo
+  grabado en FLASH, que nunca se tocó. La sesión LinRS se cerró y el COM5 quedó libre.
+- *Arreglo, implementado y probado solo en simulación:* reescribir las curvas *en el lugar*, con los motion commands del
+  MC SW "Modify Curve Data Block 32/64/96 bit" (054x–056xh) y "Modify Curve Info Block" (051xh). Están en el manual
+  0185-1092, 4.3.53–58.
+  - La A y la B se crean una sola vez, con el motor sin corriente, con lugar para el tramo más largo. Después nunca se
+    borran ni se agregan curvas.
+  - Escribe 3 puntos por pedido: ~35 s por tramo de 7400 puntos en vez de ~100 s. La relectura completa sigue (~100 s) y el
+    tramo queda listo ~2,5 min antes de su turno.
+  - =drive_linrs.modificar_curva= se niega a escribir fuera de lo reservado (pisaría otras curvas) y sobre la curva que está
+    corriendo.
+  - El simulador ahora reproduce el 0xD1 y el controlador viejo falla igual que el drive. El nuevo completó los 5 tramos de
+    la señal de prueba, con uniones ≤ 0,08 mm.
+- *Falta probar en el drive, con senos (=senal_prueba_senos.py=: 1 + 0,5 Hz, ≤ 10 mm pp, 5 tramos de ~25 s, 2 min):*
+  - que los motion commands de modificación, mandados por la interfaz con la CT corriendo, no la corten;
+  - que una curva con N menor que lo reservado corra bien.
+  Si pasa, se hace la corrida de 2 h. Para LinRS: S3.4 On y reiniciar el drive.
+** [14:15] Reescritura en el lugar probada en el drive y pruebas de 3 min con la DAQ
+- *Prueba de senos (14:20):* 1 + 0,5 Hz, ≤ 10 mm pp, 5 tramos de ~25 s, reescribiendo las curvas *en el lugar* con la CT
+  en marcha. Anduvo: rms 0,06–0,09 mm, uniones ≤ 0,8 mm, escala medida 1,00779.
+- *Homing (14:27, pedido del usuario):* el de =config-previa.lmc= (10/09): Home Position −10 mm y Slider Home Position 0.
+  Están solo en RAM; la FLASH sigue con −15/+20 mm, así que hay que volver a ponerlos después de cada apagado.
+- *Montaje:* nivel ~3,95 cm, como el 13/10. Generador como antes: 61,3 kHz senoidal, 10 Vpp en 50 Ω, al canal 0. Solo el
+  canal 1 (S3 del manuscrito) conectado. DAQ a 250 kHz.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_09/nivel_regla_1451.jpg]]
+  /Nivel con la regla, 14:51./
+- *Cuatro pruebas de 3 min* con el JONSWAP h20, comparadas con el 13/10 (=JONSWAP_BONNETON_395=):
+  | prueba     | cambio previo                     | Hm0 [mm] | f_m [Hz] | f_ν [Hz]    | R_B |
+  |------------+-----------------------------------+----------+----------+-------------+-----|
+  | 1 (14:37)  | —                                 |          |     1,38 | 8,2 ± 0,5   | 233 |
+  | 2 (15:00)  | rampa reubicada                   |      7,4 |     1,69 | 4,79 ± 0,12 | 112 |
+  | 3 (15:09)  | misma ventana del forzado que la 2 |      6,4 |     1,61 | 5,30 ± 0,15 | 130 |
+  | 4 (15:20)  | paleta ajustada (arandela)        |      6,4 |     1,62 | 5,81 ± 0,21 | 142 |
+  | 13/10      |                                   |          |     1,35 | 4,35 ± 0,08 | 127 |
+  - La prueba 1 dio f_ν alto porque la rampa estaba mal ubicada. Se reubicó con las cotas del esquema del 13/10.
+  - El sensor del canal 1 está a 33 cm del final de la playa, pero esta playa mide ~15 cm (no 20): queda a x ≈ 81 cm, no a
+    86 como dice el esquema. Falta confirmar si el 13/10 era la misma playa.
+  - Entre la 2 y la 3 la paleta estaba floja; se ajustó con una arandela abierta antes de la 4.
+  - Detalle y figuras en =Sexta iteración/Día 1/README.md= y =Figuras/prueba_3min_*_analisis.pdf=.
+
+** [15:25] Medición definitiva de 2 h: corte a los 11,5 min y arreglo
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_09/puesto_definitiva_1522.jpg]]
+  /El puesto a las 15:22: el controlador del motor en el monitor del Labo, las S_p de las pruebas en la notebook y la cuba atrás./
+- *Intento 1:* paleta desde las 15:30:53.919; DAQ =JONSWAP_BONNETON_395_2h.bin=, con la paleta desde t ≈ 78,84 s del archivo.
+- *15:42:00: se cortó a los ~11,5 min de forzado.* El drive no respondió a una sola lectura (04h/0Ah) mientras se releía, para
+  control, la curva B ya escrita (tramo 3). El controlador cortó todo (CW 0, sin error del drive). Era el mismo corte que el
+  del primer lanzamiento, a los 16 s (15:25).
+- *Arreglo (pedido del usuario: "que no vuelva a suceder"):*
+  - =drive_linrs.tx= reintenta hasta 3 veces los pedidos idempotentes (estado, CW, motion command con el mismo count,
+    parámetros, tamaños de curva).
+  - Si la relectura de control en marcha se corta por comunicación, la corrida ya *no* para: se confía en los ecos de la
+    escritura y se mira el info block.
+  - Probado con =prueba_fallas_comunicacion.py= (un puerto que pierde respuestas: TODO OK) y con el simulador cortando
+    todas las relecturas en marcha (~SIM_FALLA_VERIF=1~): completó todos los tramos.
+- *Sincronización DAQ–paleta:* mismo reloj de la notebook. La hora de creación del .bin y la del arranque de la CT dan el
+  inicio de la paleta en el archivo con precisión de ms.
+
+** [15:51] Definitiva, 2.º intento: corriendo
+- Paleta desde las 15:51:17.607; DAQ =JONSWAP_BONNETON_395_2h_2.bin= (7320 s), con la paleta desde t ≈ 25,68 s del archivo.
+  Fin del forzado ≈ 17:50:40.
+- Hasta las 17:20, 18 reescrituras en marcha, todas con la relectura idéntica y ~2,5 min de margen. Ninguna relectura se cortó.
+  Desfase +6 a +14 ms, rms ~0,2–0,3 mm.
+- *Análisis del intento 1 (605 s):* Hm0 6,25 mm, f_p 0,93 Hz, f_ν = 6,29 ± 0,20 Hz (R_B 173), f_m 1,43 Hz. f_ν queda ~30 %
+  más alto que el 13/10.
+  - Con la ventana del manuscrito (115–371 ms) los ζ_p dan más bajos que el 13/10. Con la ventana propia [1/2f_ν, 1/2f_m]
+    (79–349 ms) coinciden: ζ_p = 0,61 / 0,63 / 0,60 / 0,56 para p = 2, 3, 4, 6 (13/10: 0,59 / 0,61 / 0,59 / 0,61).
+  - El ζ_p local contra τ/τ_ν (τ_ν = 1/2f_ν) colapsa con el del 13/10: cambió solo la escala de disipación.
+  - Convergencia como la Fig. 15: ε = 2,2 / 4,5 / 7,5 % (p = 2, 4, 6), contra 1,6 / 3,8 / 6,3 % del 13/10. ζ_6 todavía
+    deriva en los dos con ~10 min.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_09/comparacion_escalas_propias_1558.png]]
+- *Decisiones del usuario:* las S_p de cada medición nueva van con *sus* escalas (ventana [1/2f_ν, 1/2f_m] de la corrida).
+  El espectro se sigue ajustando solo con el csch² de la Fig. 11; el ajuste partido (csch² + potencia) queda como exploración.
+- *Condiciones a tener en cuenta en el análisis:*
+  - Quedaron restos secos de dióxido de titanio en el agua (de las iteraciones con video). Puede afectar la superficie y f_ν.
+  - *El primer segmento de la rampa se fue corriendo:* ~1 cm más ancho en sus primeros ~10 cm. El usuario lo reacomodó a las
+    17:06 (t ≈ 4537 s del archivo), a las 17:13 (t ≈ 4933 s) ya estaba corrido otra vez, y a las 17:15 (t ≈ 5048 s) lo pegó con
+    cinta. La cinta aguantó.
+  - Hay que comparar los tramos antes y después de esos instantes. Plan B si difieren: usar solo desde ~5048 s hasta el fin
+    del forzado, unos 35 min.
+- Pendiente: dejar en la notebook solo las mediciones analizadas y mandar los .bin a un HDD externo.
+
+** [17:50] Medición de 2 h completa y primer análisis (cierre del día)
+- *Forzado completo:* los 24 tramos (119,3 min), 15:51:17–17:50:25. Las 22 reescrituras en el lugar en marcha salieron con
+  la relectura idéntica y un margen de 93–164 s; no hubo ningún corte ni reintento. Desfase +6…+22 ms (escala medida 1,00780),
+  rms por tramo 0,19–0,93 mm. Al terminar: corriente cortada, CT en "fin", Run Mode restaurado y sesión LinRS cerrada.
+  Detalle técnico en =Control del drive/CONOCIMIENTO.md=; la receta de una medición larga quedó en el agente =control-drive=.
+- *DAQ:* =JONSWAP_BONNETON_395_2h_2.bin=, 7302 s (se desenchufó apenas terminó el forzado; =measure_interface= no cerró la
+  metadata, pero los scans transferidos coinciden con el archivo: no se perdió nada). Análisis de 86 a 7175 s (118 min).
+- *Espectro (ajuste csch² de la Fig. 11):* f_ν = 5,42 ± 0,11 Hz, f_m = 1,46 Hz, R_B = 147, cola f^−4,14 (13/10: 4,35 Hz).
+  Con amplitud libre ajusta mejor: f_ν = 4,81 ± 0,09 Hz (13/10: 3,91). La diferencia de normalización viene de f_m a ~2,5 Hz,
+  donde el f^−2 todavía no está establecido; la cola pesa ~1 % de Ẽ. A revisar más adelante.
+- *Efecto de la rampa:* en ventanas de 10 min, f_ν baja de 5,7 a ~5,4 Hz con el segmento corrido y *salta a ~4,97 Hz* desde
+  que se pegó con cinta (5048 s), estable hasta el final. Hm0 baja de 6,5 a 5,8 mm. ζ_p estable en toda la corrida.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_09/ventanas_2h_1820.png]]
+- *S_p de dos puntos (ventana propia de cada serie):* la saturación se reproduce (ζ_p ≈ 0,6 en p = 2–3):
+  | serie                      | ζ_2  | ζ_3  | ζ_4  | ζ_6  |
+  |----------------------------+------+------+------+------|
+  | 2 h entera (118 min)       | 0,58 | 0,59 | 0,54 | 0,46 |
+  | antes del reacomodo (74 min) | 0,59 | 0,60 | 0,56 | 0,49 |
+  | con cinta (34 min)         | 0,57 | 0,57 | 0,51 | 0,41 |
+  | 13/10 (9 min)              | 0,59 | 0,61 | 0,59 | 0,61 |
+  En p ≥ 4 las series largas bajan despacio y el 13/10 queda plano; no es por la rampa (el tramo con cinta es el que más baja).
+  Posible falta de convergencia del 13/10 (su ζ_6 todavía bajaba: 0,80 a 200 s → 0,58 a 540 s). Lo decide la convergencia.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_09/tramos_2h_1820.png]]
+- *Pendientes (10/12):* convergencia de las 2 h y del tramo con cinta; ζ_6 del 13/10 contra el de 2 h; decidir amplitud libre;
+  si hace falta, medir de nuevo con el segmento de la rampa fijo (próxima oportunidad: 10/12 a la mañana); peso de =~/Org=
+  frente a GitHub Pages; pasar los .bin al HDD. Análisis y figuras en =Sexta iteración/Día 1/= (README, =Figuras/=).
