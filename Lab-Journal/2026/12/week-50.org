@@ -1,0 +1,32 @@
+#+TITLE: Journal Week 50
+#+OPTIONS: toc:2
+#+BIBLIOGRAPHY: ../../../references.bib
+#+CITE_EXPORT: csl chicago-author-date.csl
+
+* Table of Contents :TOC:noexport:
+
+* Referencias
+#+PRINT_BIBLIOGRAPHY:
+* 2026-12-09
+** [09:30] Comunicación con el drive LinMot por LinRS desde la notebook
+Carpeta nueva =Control del drive/=, al nivel de las iteraciones, con README propio. Objetivo: controlar el E1100 desde Python
+sin LinMot Talk, para la medición larga con doble buffer.
+- *Adaptador USB–RS232 HL-340 (CH340):* no enumera en la notebook. En dos pruebas no hubo ningún evento USB en el kernel, y un
+  pendrive en el mismo puerto sí aparece. El adaptador está muerto.
+- *Plan B, SSH a la compu de Windows del Labo,* que tiene los puertos serie en la placa (COM4–7). El cable del drive va al
+  conector de arriba (COM5).
+  - Para no tipear comandos a mano, se preparó un pendrive con =EJECUTAR.bat= + =preparar_ssh.ps1=. Instala OpenSSH Server
+    con el MSI oficial de Microsoft, porque =Add-WindowsCapability= por Windows Update tardaba demasiado. Además abre el
+    firewall, carga una clave dedicada restringida a la red del Labo e instala pyserial sin internet en =pdaqenv=. El
+    resultado queda en =informe.txt=.
+- *Drive:* switch S3.4 en On (activa LinRS), solo lógica. Parámetros de la guía del repo: 57600 baud, MACID 0x3f.
+- *09:28: hay comunicación.* Desde la notebook, por SSH, el drive respondió en COM5 a la primera combinación probada.
+  Lectura de estado (=linrs_estado.py=, solo lectura):
+  - Estado 0, /Not Ready To Switch On/, con /Switch On Locked/. Es el seguro contra arranques solos: espera que se borre el
+    bit 0 del control word.
+  - Sin errores. Único warning: /Motor Not Homed/.
+  - Posición actual −0,34 mm. Sin homing, no tiene sentido físico.
+- *Próximo paso, que mueve el motor* y hay que hacerlo con alguien junto a la cuba:
+  1. Write Control Word 0x0000 (sale del lock) → 0x003F (habilita).
+  2. Homing.
+  3. Curvas en RAM y prueba en seco del doble buffer.

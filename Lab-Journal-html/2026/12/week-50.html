@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Journal Week 50</title>
+<meta name="generator" content="Org Mode" />
+<link rel='stylesheet' href='../../../style.css' />
+<script defer src='../../../script.js'></script><style>.csl-entry{text-indent: -1.5em; margin-left: 1.5em;}</style>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Journal Week 50</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgaaaa4c3">Referencias</a></li>
+<li><a href="#org7dbc800">2026-12-09</a>
+<ul>
+<li><a href="#org28025fe">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgaaaa4c3" class="outline-2">
+<h2 id="orgaaaa4c3">Referencias</h2>
+<div class="outline-text-2" id="text-orgaaaa4c3">
+<div class="csl-bib-body">
+</div>
+</div>
+</div>
+<div id="outline-container-org7dbc800" class="outline-2">
+<h2 id="org7dbc800">2026-12-09</h2>
+<div class="outline-text-2" id="text-org7dbc800">
+</div>
+<div id="outline-container-org28025fe" class="outline-3">
+<h3 id="org28025fe">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</h3>
+<div class="outline-text-3" id="text-org28025fe">
+<p>
+Carpeta nueva <code>Control del drive/</code>, al nivel de las iteraciones, con README propio. Objetivo: controlar el E1100 desde Python
+sin LinMot Talk, para la medición larga con doble buffer.
+</p>
+<ul class="org-ul">
+<li><b>Adaptador USB–RS232 HL-340 (CH340):</b> no enumera en la notebook. En dos pruebas no hubo ningún evento USB en el kernel, y un
+pendrive en el mismo puerto sí aparece. El adaptador está muerto.</li>
+<li><b>Plan B, SSH a la compu de Windows del Labo,</b> que tiene los puertos serie en la placa (COM4–7). El cable del drive va al
+conector de arriba (COM5).
+<ul class="org-ul">
+<li>Para no tipear comandos a mano, se preparó un pendrive con <code>EJECUTAR.bat</code> + <code>preparar_ssh.ps1</code>. Instala OpenSSH Server
+con el MSI oficial de Microsoft, porque <code>Add-WindowsCapability</code> por Windows Update tardaba demasiado. Además abre el
+firewall, carga una clave dedicada restringida a la red del Labo e instala pyserial sin internet en <code>pdaqenv</code>. El
+resultado queda en <code>informe.txt</code>.</li>
+</ul></li>
+<li><b>Drive:</b> switch S3.4 en On (activa LinRS), solo lógica. Parámetros de la guía del repo: 57600 baud, MACID 0x3f.</li>
+<li><b>09:28: hay comunicación.</b> Desde la notebook, por SSH, el drive respondió en COM5 a la primera combinación probada.
+Lectura de estado (<code>linrs_estado.py</code>, solo lectura):
+<ul class="org-ul">
+<li>Estado 0, <i>Not Ready To Switch On</i>, con <i>Switch On Locked</i>. Es el seguro contra arranques solos: espera que se borre el
+bit 0 del control word.</li>
+<li>Sin errores. Único warning: <i>Motor Not Homed</i>.</li>
+<li>Posición actual −0,34 mm. Sin homing, no tiene sentido físico.</li>
+</ul></li>
+<li><b>Próximo paso, que mueve el motor</b> y hay que hacerlo con alguien junto a la cuba:
+<ol class="org-ol">
+<li>Write Control Word 0x0000 (sale del lock) → 0x003F (habilita).</li>
+<li>Homing.</li>
+<li>Curvas en RAM y prueba en seco del doble buffer.</li>
+</ol></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,5 +1,6 @@
 #+TITLE: Lab Journal
 
+- [[file:2026/12/week-50.org][Journal Week 50]]
 - [[file:2026/12/week-49.org][Journal Week 49]]
 - [[file:2026/11/week-49.org][Journal Week 49]]
 - [[file:2026/11/week-48.org][Journal Week 48]]
