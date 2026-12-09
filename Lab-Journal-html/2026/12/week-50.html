@@ -17,30 +17,31 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org121a00c">Referencias</a></li>
-<li><a href="#orge0fbb4f">2026-12-09</a>
+<li><a href="#org813580a">Referencias</a></li>
+<li><a href="#orgb61e1bf">2026-12-09</a>
 <ul>
-<li><a href="#orga1d57d5">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</a></li>
-<li><a href="#org611e1d9">[09:55] Homing por LinRS y sesión de control con watchdog</a></li>
+<li><a href="#orgf2138fb">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</a></li>
+<li><a href="#org10bb62a">[09:55] Homing por LinRS y sesión de control con watchdog</a></li>
+<li><a href="#org08dd789">[10:40] Doble buffer en tiempo real con el drive LinMot: funciona</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org121a00c" class="outline-2">
-<h2 id="org121a00c">Referencias</h2>
-<div class="outline-text-2" id="text-org121a00c">
+<div id="outline-container-org813580a" class="outline-2">
+<h2 id="org813580a">Referencias</h2>
+<div class="outline-text-2" id="text-org813580a">
 <div class="csl-bib-body">
 </div>
 </div>
 </div>
-<div id="outline-container-orge0fbb4f" class="outline-2">
-<h2 id="orge0fbb4f">2026-12-09</h2>
-<div class="outline-text-2" id="text-orge0fbb4f">
+<div id="outline-container-orgb61e1bf" class="outline-2">
+<h2 id="orgb61e1bf">2026-12-09</h2>
+<div class="outline-text-2" id="text-orgb61e1bf">
 </div>
-<div id="outline-container-orga1d57d5" class="outline-3">
-<h3 id="orga1d57d5">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</h3>
-<div class="outline-text-3" id="text-orga1d57d5">
+<div id="outline-container-orgf2138fb" class="outline-3">
+<h3 id="orgf2138fb">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</h3>
+<div class="outline-text-3" id="text-orgf2138fb">
 <p>
 Carpeta nueva <code>Control del drive/</code>, al nivel de las iteraciones, con README propio. Objetivo: controlar el E1100 desde Python
 sin LinMot Talk, para la medición larga con doble buffer.
@@ -74,9 +75,9 @@ bit 0 del control word.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org611e1d9" class="outline-3">
-<h3 id="org611e1d9">[09:55] Homing por LinRS y sesión de control con watchdog</h3>
-<div class="outline-text-3" id="text-org611e1d9">
+<div id="outline-container-org10bb62a" class="outline-3">
+<h3 id="org10bb62a">[09:55] Homing por LinRS y sesión de control con watchdog</h3>
+<div class="outline-text-3" id="text-org10bb62a">
 <ul class="org-ul">
 <li><b>Homing por LinRS (09:35):</b> control word 0x0000 → 0x083F → 0x003F. Tardó 3,3 s y quedó <i>Homed</i>, sin errores.
 <ul class="org-ul">
@@ -93,6 +94,74 @@ nada arranca con la compu.
 </ul></li>
 <li><b>Pruebas sin mover el motor, todas OK:</b> watchdog por silencio (corta a los 2 s), watchdog por desconexión (inmediato),
 botón PARAR, y apertura y cierre automáticos de la ventana. Cada lectura de estado tarda ~0,5 s.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org08dd789" class="outline-3">
+<h3 id="org08dd789">[10:40] Doble buffer en tiempo real con el drive LinMot: funciona</h3>
+<div class="outline-text-3" id="text-org08dd789">
+<ul class="org-ul">
+<li><b>Antes de escribir nada en el drive: relevamiento y respaldo completos, solo lectura.</b> Quedaron en
+<code>Control del drive/respaldo_drive_2026-12-09/</code>. Contenido del drive:
+<ul class="org-ul">
+<li>Una sola curva cargada, la &rsquo;UN&rsquo; (ID 1, 17,9 s, de 0 a 96 mm y vuelta).</li>
+<li>Una Command Table de 244 entradas.</li>
+<li>Flags de unidades de la curva: 0x001A (tiempo) y 0x0005 (mm), los mismos que pone el <code>linmot_bulk_upload.py</code> del repo.</li>
+</ul></li>
+<li><b>Reglas acordadas:</b>
+<ul class="org-ul">
+<li>Nunca tocar el firmware.</li>
+<li>Curvas y Command Table, en RAM o FLASH, sí, siempre con respaldo previo.</li>
+<li>Al terminar, el drive tiene que seguir andando con LinMot Talk.</li>
+<li>Siempre homing antes de ejecutar.</li>
+<li>El reset del drive, los parámetros en ROM y los defaults quedan bloqueados en la biblioteca y en el servidor.</li>
+</ul></li>
+<li><b>Prueba en seco, motor sin corriente:</b> se escribieron curvas y Command Table en RAM, se leyeron de vuelta y se compararon
+byte a byte, y se reescribió una curva. Todo OK; la &rsquo;UN&rsquo; no cambió.</li>
+<li><b>Hallazgo: el drive está en Run Mode 5, &ldquo;Continuous Curve&rdquo;.</b> Al habilitar repite la curva del parámetro 14C8h, que es
+la 1 (&rsquo;UN&rsquo;). La Command Table de 244 entradas no se usa en ese modo.
+<ul class="org-ul">
+<li>Salió de las definiciones de parámetros de LinMot Talk 6.1, instalado en la compu de Windows. Otros modos: 1 = Motion
+Command Interface, 3 = Command Table.</li>
+<li><b>Incidente:</b> en un intento corrió la &rsquo;UN&rsquo; durante ~45 s, porque el controlador la tomó por la curva de prueba (las dos van
+hacia adelante). Se paró con PARAR. Desde entonces, el controlador corta en el acto si la posición sale del rango del plan
+(±0,5 mm) o si una curva dura de más.</li>
+<li><b>Error 0Bh (Pos Lag) al habilitar sin homing:</b> el drive conserva la consigna de cuando se le cortó la corriente. Sin
+corriente, el motor se deslizó 0,6 mm, y al rehabilitar intentó volver de golpe. El homing lo evita.</li>
+</ul></li>
+<li><b>Prueba de doble buffer, 10:37:</b>
+<ul class="org-ul">
+<li>Arranque: en RAM, Run Mode 1 (Motion Command Interface); homing; 1,5 s comprobando que no haya movimiento; comando &ldquo;Start
+Command Table&rdquo; en la entrada 1.</li>
+<li>Command Table: curva A (ID 2) → esperar el fin → curva B (ID 3) → esperar el fin → vuelta al principio. Mientras corre una
+curva, la otra se reescribe con la siguiente del plan.</li>
+<li>Curvas: 6 de 8 s, senos de 0,5, 1, 2 y 3 Hz, hasta 10 mm pp, con dt = 0,04 s (201 puntos). Están desplazados para empezar
+y terminar quietos: la A oscila hacia adelante y la B hacia atrás, así el signo de la posición dice cuál corre.</li>
+<li><b>Resultado:</b> las 6 corrieron en orden, una cada ~8,0 s, sin cortes. Cada reescritura tardó 4,1–4,6 s (18 ms por pedido de
+4 bytes) y terminó antes de que le tocara correr a esa curva.</li>
+<li>Picos medidos, muestreando la posición a ~10 Hz: 9,98 / 3,86 / 5,92 / 3,74 / 9,94 / 3,87 mm, contra 10 / 4 / 6 / 4 / 10 /
+4 mm. Las diferencias a 2–3 Hz son del muestreo, no del motor.</li>
+<li>Al final: curva plana, corte de corriente, y Run Mode 5 y curva 1 restaurados en RAM.</li>
+<li><b>Error 86h (&ldquo;Motion Cmd In Wrong State&rdquo;) al cortar:</b> la Command Table siguió mandando curvas con el motor sin corriente.
+Se resuelve reemplazando la tabla por entradas de &ldquo;fin&rdquo; antes de reconocer el error; ya quedó en el controlador.</li>
+</ul></li>
+</ul>
+
+<div id="orga230434" class="figure">
+<p><img src="../../../Assets/2026/12/Day_09/doble_buffer_1036.png" alt="doble_buffer_1036.png" />
+</p>
+</div>
+<ul class="org-ul">
+<li><b>Límites para las corridas JONSWAP largas:</b>
+<ul class="org-ul">
+<li>Por el túnel SSH se escriben ~55 puntos/s; con dt = 0,02 s (50 puntos/s) no alcanza.</li>
+<li>Las reescrituras en marcha solo alcanzan a verificar el bloque de info (incluidas las unidades), no todos los puntos.</li>
+<li>Solución prevista: que el servidor en la compu de Windows escriba las curvas localmente (~5 ms por pedido).</li>
+<li>Falta medir la unión entre tramos que no terminan quietos. Con JONSWAP la condición es continuidad en posición y
+velocidad, y solo el último tramo vuelve a 0.</li>
+</ul></li>
+<li>Quedaron en RAM las curvas y la tabla de prueba. La FLASH no se tocó: apagar y prender restaura todo. Igual, al cerrar se
+restaura desde el respaldo.</li>
 </ul>
 </div>
 </div>
