@@ -410,3 +410,25 @@ cola demasiado pesada. La cola real queda entre las dos; ninguna pasa el KS con 
 [[file:../../../Assets/2026/12/Day_10/JONSWAP_2h_semilla_3_y_resto_cal1012_F7_iribarren_modelos.png]]
 
 PDF de la combinada: [[file:../../../Assets/2026/12/Day_10/JONSWAP_2h_semilla_3_y_resto_cal1012_analisis.pdf]]
+** [17:46] Cierre del día: semilla 3 terminada, excedencias y ruido
+- *Fin de la semilla 3*: el resto terminó 17:43:50 con los 20 tramos completos (desfase +4…+22 ms, rms 0,26–0,85 mm por tramo), corriente
+  cortada y RAM del drive restaurada; sesión del drive cerrada (sin procesos en Windows, COM5 libre). DAQ =resto_c= hasta 17:46:27
+  (3248 s, 6,5 GB), con ~2 min de agua quieta al final para el ruido del montaje.
+- *Decisión del usuario: sin compensación.* "Ya esto es más que suficiente para lo que queremos" (tal vez en el futuro se mida más
+  tiempo). Semilla 3 = 21,6 + 35,5 + ~51,7 ≈ *109 min útiles* en tres partes. Candidata a medición definitiva del manuscrito.
+- *Excedencias* (Fig. 8 del paper, combinada de las dos primeras partes, ~57 min, umbrales cada 0,1 √m0, 13/10 en gris): crestas en S1 y
+  S2 más pesadas que Tayfun de 2.º orden (P(A_c > 3√m0): S1 4,7·10⁻² contra 2,8·10⁻²); S3 sigue a Tayfun hasta x ≈ 4,5 y después cae (saturación
+  por profundidad), igual que el 13/10. Alturas: S1 y S2 ≈ Rayleigh/CWD; S3 sigue la CWD con el quiebre en H_tr = 3,7 √m0 (depende de h).
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_10/JONSWAP_2h_semilla_3_y_resto_cal1012_F8_excedencias.png]]
+- *Ruido* (figura del apéndice rehecha con lo de hoy; provisoria, con los plateaus de la calibración por escalones): no es peor que el
+  13/10 (rms S3 66 µm contra 98; piso 10–100 Hz 3,4·10⁻⁶ contra 5,5·10⁻⁶ mm²/Hz). Señal > 10 × ruido hasta ~30 Hz, salvo un pico angosto
+  en 16,6 Hz (¿bomba del vaciado?). La forma a baja frecuencia (chapoteo de la cuba) no importa: está 10³–10⁴ por debajo de la señal.
+  Se rehace con la cola quieta de =resto_c=.
+#+ATTR_ORG: :width 400
+[[file:../../../Assets/2026/12/Day_10/FA_ruido_1012_plateaus.png]]
+- *Para la próxima sesión*: demodular =resto_c= y armar la combinada de las tres partes; ruido con la cola quieta; Fig. 6, Iribarren y CWD con
+  las profundidades locales (si se midieron al desarmar); si la semilla 3 pasa a ser la principal, rehacer las figuras del manuscrito que
+  salen de la medición principal (F3, F4, F6–F8, F11, AN_top10, intermitencia, apéndice). La semana que viene: crudos (.bin) al disco
+  externo, en la notebook solo los analizados.
+- El usuario desarma la rampa y los sensores; la cuba queda con agua.
