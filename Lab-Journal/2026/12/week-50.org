@@ -432,3 +432,8 @@ PDF de la combinada: [[file:../../../Assets/2026/12/Day_10/JONSWAP_2h_semilla_3_
   salen de la medición principal (F3, F4, F6–F8, F11, AN_top10, intermitencia, apéndice). La semana que viene: crudos (.bin) al disco
   externo, en la notebook solo los analizados.
 - El usuario desarma la rampa y los sensores; la cuba queda con agua.
+** [17:58] Profundidades locales medidas (semilla 3)
+El usuario midió la profundidad bajo cada sensor al terminar, antes de sacar la rampa: *S1 40,5 mm, S2 29 mm, S3 9 mm* (dicho como
+"0,9 / 2,9 / 4,05", interpretado en cm). La estimación previa (nivel 3,66 cm por fotos + rampa corrida 20 mm) daba 39,6 / 29,1 / 7,9 mm:
+diferencias +0,9 / −0,1 / +1,1 mm, consistente a ~1 mm (S1 y S3 sugieren un nivel ~1 mm más alto). Se usan las medidas en la Fig. 6,
+Iribarren y la CWD de la semilla 3.
