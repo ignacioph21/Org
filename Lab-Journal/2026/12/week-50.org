@@ -265,3 +265,14 @@ sin LinMot Talk, para la medición larga con doble buffer.
 #+ATTR_ORG: :width 700
 [[file:../../../Assets/2026/12/Day_09/zeta_npuntos_20_50_1900.png]]
 - Idea del usuario: lo raro de las escalas grandes podrían ser las ondas reflejadas (hacen falta ≥ 2 sensores para separarlas).
+* 2026-12-10
+** [09:05] Sexta iteración, Día 2: preparación de mediciones de 3 min a distintas alturas
+Plan del usuario: mediciones de ~3 min con el mismo forzado que las pruebas de 3 min de ayer, cambiando la altura del agua entre
+una y otra. Carpeta =Sexta iteración/Día 2/= (README con registro por hora). Un solo sensor (canal 1), referencia en el canal 0.
+- Graficador en tiempo real de un canal (ref + canal 1, 250 kHz): copia del multicanal con =n_channels = 2= en
+  =Día 2/Controlador/Graficador tiempo real un canal/=.
+- *Curva única reutilizable* (pedido del usuario: cargar una sola vez): =Control del drive/curva_unica.py=. Los primeros 180 s
+  de la JONSWAP h20 de 2 h (punto por punto lo que sonó en las pruebas de ayer) + rampa coseno de bajada de 10 s; 4751 puntos,
+  191,5 s reales. Se carga en RAM como curva ID 2 y en cada medición: homing de config-previa → motion command 0x0410 →
+  seguimiento → CW 0x0000. Probado en el simulador: OK.
+- SSH a la compu de Windows rechazado (puerto 22 cerrado, el ping responde): a la espera de =Start-Service sshd= en esa compu.
