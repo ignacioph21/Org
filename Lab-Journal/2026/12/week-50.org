@@ -437,3 +437,15 @@ El usuario midió la profundidad bajo cada sensor al terminar, antes de sacar la
 "0,9 / 2,9 / 4,05", interpretado en cm). La estimación previa (nivel 3,66 cm por fotos + rampa corrida 20 mm) daba 39,6 / 29,1 / 7,9 mm:
 diferencias +0,9 / −0,1 / +1,1 mm, consistente a ~1 mm (S1 y S3 sugieren un nivel ~1 mm más alto). Se usan las medidas en la Fig. 6,
 Iribarren y la CWD de la semilla 3.
+** [18:00] Fig. 6 con las profundidades medidas y chequeos finales
+- Fig. 6 de la semilla 3 (dos primeras partes, ~57 min) con las profundidades medidas: S3 (9 mm) 4158 olas, solo 3 sobre Miche, H/h
+  mediana 0,40 y 73 % con H/h > 0,3; la nube queda apoyada sobre el límite de Miche, como el 13/10 (gris). S2 (29 mm) 16 sobre Miche,
+  S1 (40,5 mm) 2. Falta sumar =resto_c= (~52 min).
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_10/JONSWAP_2h_semilla_3_y_resto_F6_HT_puntos_hmedida_cal1012_vs_1310.png]]
+- El cable de S3 apareció desconectado al ordenar: la amplitud del lock-in de S3 es constante (1,54 V) hasta el último dato (17:46:27),
+  así que se soltó DESPUÉS de parar la DAQ; la medición está sana. Escalón de −0,9 mm a las 17:45:29 (algo se tocó al empezar a ordenar).
+- Ruido con la cola quieta de =resto_c=: el piso por encima de ~10 Hz coincide con el 13/10 y con los plateaus, y el pico de 16,6 Hz está
+  también ahí (es del montaje, no del vaciado). Debajo de ~10 Hz la cola no es ruido sino olas residuales (1–6 min tras la paleta): para
+  el apéndice va la versión de los plateaus.
+- Se desarman la rampa y los sensores; la cuba queda con agua. Fin del día.
