@@ -276,3 +276,23 @@ una y otra. Carpeta =Sexta iteración/Día 2/= (README con registro por hora). U
   191,5 s reales. Se carga en RAM como curva ID 2 y en cada medición: homing de config-previa → motion command 0x0410 →
   seguimiento → CW 0x0000. Probado en el simulador: OK.
 - SSH a la compu de Windows rechazado (puerto 22 cerrado, el ping responde): a la espera de =Start-Service sshd= en esa compu.
+** [09:22] Medición 1 a ~3,5 cm (agua a la altura del plateau, acrílico en los costados)
+SSH recuperado: en la compu de Windows el servicio =sshd= había desaparecido (OpenSSH seguía registrado en Windows Installer, por
+eso el instalador del pendrive fallaba con 1603); dejé =REPARAR_SSH.bat= en el pendrive. Curva única cargada en RAM (ID 2, 4751
+puntos, idéntica al releer).
+
+Setup (usuario): nivel ~3,5 cm (ayer 3,95), para que el agua quede justo a la altura del plateau y evitar reflejos; acrílico blanco
+agregado para limitar la entrada de agua por los costados al canal.
+
+Medición 1: paleta 09:15:47.984, DAQ 3,92 s después (=JONSWAP_3min_1.bin=, 180 s). Paleta: rms 0,2–0,3 mm respecto de la consigna.
+Ventana de análisis = 60–180 s de la paleta (la misma parte del forzado que las pruebas de ayer).
+- H_{m0} 4,6 mm, S_k 0,54, K 2,85 (13/10: 5,7 / 0,59 / 3,54).
+- f_m 1,19 Hz, *f_ν = 4,56 ± 0,08 Hz* (13/10: 4,35; prueba 4 de ayer a 3,95 cm: 5,81), R_B 151, cola f^{-3,9}.
+
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_10/JONSWAP_3min_1_resumen.png]]
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_10/JONSWAP_3min_1_espectro_fig11.png]]
+
+PDF: [[file:../../../Assets/2026/12/Day_10/JONSWAP_3min_1_analisis.pdf]]. Seguimiento de la paleta:
+[[file:../../../Assets/2026/12/Day_10/curva_unica_2026-12-10_091540_correr_JONSWAP_3min_1.png]]
