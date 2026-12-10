@@ -17,45 +17,54 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgc2e2f71">Referencias</a></li>
-<li><a href="#org330238e">2026-12-09</a>
+<li><a href="#orgc95686a">Referencias</a></li>
+<li><a href="#orgd5ab00e">2026-12-09</a>
 <ul>
-<li><a href="#orgdaef544">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</a></li>
-<li><a href="#org4514d3d">[09:55] Homing por LinRS y sesión de control con watchdog</a></li>
-<li><a href="#org42751b4">[10:40] Doble buffer en tiempo real con el drive LinMot: funciona</a></li>
-<li><a href="#org3782330">[11:05] Doble buffer continuo: el drive reproduce las curvas 0,78 % más lento</a></li>
-<li><a href="#org87d74a8">[11:40] Forzado JONSWAP tipo h20 de 2 h para el doble buffer: señal, controlador y pruebas en seco</a></li>
-<li><a href="#org0613e39">[13:10] Seno de prueba: el drive no deja reescribir curvas con la CT en marcha → reescritura en el lugar</a></li>
-<li><a href="#org4858a01">[14:15] Reescritura en el lugar probada en el drive y pruebas de 3 min con la DAQ</a></li>
-<li><a href="#org7902018">[15:25] Medición definitiva de 2 h: corte a los 11,5 min y arreglo</a></li>
-<li><a href="#org57bd481">[15:51] Definitiva, 2.º intento: corriendo</a></li>
-<li><a href="#orgddb14b0">[17:50] Medición de 2 h completa y primer análisis (cierre del día)</a></li>
-<li><a href="#orgc958cb2">[18:40] S<sub>p</sub> de 2 a 6 puntos de la medición de 2 h y escalas chicas</a></li>
+<li><a href="#orgeb34535">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</a></li>
+<li><a href="#orgc1f1a92">[09:55] Homing por LinRS y sesión de control con watchdog</a></li>
+<li><a href="#orgba7b7f9">[10:40] Doble buffer en tiempo real con el drive LinMot: funciona</a></li>
+<li><a href="#org9ef691f">[11:05] Doble buffer continuo: el drive reproduce las curvas 0,78 % más lento</a></li>
+<li><a href="#org90efe8d">[11:40] Forzado JONSWAP tipo h20 de 2 h para el doble buffer: señal, controlador y pruebas en seco</a></li>
+<li><a href="#org1a6812d">[13:10] Seno de prueba: el drive no deja reescribir curvas con la CT en marcha → reescritura en el lugar</a></li>
+<li><a href="#org6164a34">[14:15] Reescritura en el lugar probada en el drive y pruebas de 3 min con la DAQ</a></li>
+<li><a href="#orgb5493c4">[15:25] Medición definitiva de 2 h: corte a los 11,5 min y arreglo</a></li>
+<li><a href="#orgda0ef17">[15:51] Definitiva, 2.º intento: corriendo</a></li>
+<li><a href="#orge54bc03">[17:50] Medición de 2 h completa y primer análisis (cierre del día)</a></li>
+<li><a href="#orga70fae0">[18:40] S<sub>p</sub> de 2 a 6 puntos de la medición de 2 h y escalas chicas</a></li>
 </ul>
 </li>
-<li><a href="#org74c70c7">2026-12-10</a>
+<li><a href="#orgf76271a">2026-12-10</a>
 <ul>
-<li><a href="#orgc4090c8">[09:05] Sexta iteración, Día 2: preparación de mediciones de 3 min a distintas alturas</a></li>
-<li><a href="#org00e90d1">[09:22] Medición 1 a ~3,5 cm (agua a la altura del plateau, acrílico en los costados)</a></li>
+<li><a href="#org74db797">[09:05] Sexta iteración, Día 2: preparación de mediciones de 3 min a distintas alturas</a></li>
+<li><a href="#orge77f1fe">[09:22] Medición 1 a ~3,5 cm (agua a la altura del plateau, acrílico en los costados)</a></li>
+<li><a href="#orga7d19e0">[10:36] Tres sensores: qué forzado tiene cada medición del día</a></li>
+<li><a href="#orgac36eb7">[11:07] Calibración propia del día: llenado filmado y escalones en el vaciado</a></li>
+<li><a href="#org5cf238c">[11:53] Semilla 2 de 30 min y combinada de 1 h (semillas 1 + 2)</a></li>
+<li><a href="#org4bd57ea">[12:16] Forzado de 0,1 Hz (descartado), nivel a 3,6 cm y codo del espectro</a></li>
+<li><a href="#orga44a295">[16:05] S<sub>p</sub> de S3 en dos regímenes (combinada de 1 h), n = 2–6 puntos</a></li>
+<li><a href="#org4596ab5">[16:35] Picos en los bordes de bloque de la demodulación</a></li>
+<li><a href="#orgb1a755f">[17:00] Nivel de la tarde y rampa corrida 20 mm</a></li>
+<li><a href="#orge68571b">[17:20] Medición larga semilla 3 (~2 h): dos cortes y cómo se completa</a></li>
+<li><a href="#orge2ca2ab">[17:25] Semilla 3: análisis de las dos primeras partes (57 min) e Iribarren en log</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc2e2f71" class="outline-2">
-<h2 id="orgc2e2f71">Referencias</h2>
-<div class="outline-text-2" id="text-orgc2e2f71">
+<div id="outline-container-orgc95686a" class="outline-2">
+<h2 id="orgc95686a">Referencias</h2>
+<div class="outline-text-2" id="text-orgc95686a">
 <div class="csl-bib-body">
 </div>
 </div>
 </div>
-<div id="outline-container-org330238e" class="outline-2">
-<h2 id="org330238e">2026-12-09</h2>
-<div class="outline-text-2" id="text-org330238e">
+<div id="outline-container-orgd5ab00e" class="outline-2">
+<h2 id="orgd5ab00e">2026-12-09</h2>
+<div class="outline-text-2" id="text-orgd5ab00e">
 </div>
-<div id="outline-container-orgdaef544" class="outline-3">
-<h3 id="orgdaef544">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</h3>
-<div class="outline-text-3" id="text-orgdaef544">
+<div id="outline-container-orgeb34535" class="outline-3">
+<h3 id="orgeb34535">[09:30] Comunicación con el drive LinMot por LinRS desde la notebook</h3>
+<div class="outline-text-3" id="text-orgeb34535">
 <p>
 Carpeta nueva <code>Control del drive/</code>, al nivel de las iteraciones, con README propio. Objetivo: controlar el E1100 desde Python
 sin LinMot Talk, para la medición larga con doble buffer.
@@ -89,9 +98,9 @@ bit 0 del control word.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org4514d3d" class="outline-3">
-<h3 id="org4514d3d">[09:55] Homing por LinRS y sesión de control con watchdog</h3>
-<div class="outline-text-3" id="text-org4514d3d">
+<div id="outline-container-orgc1f1a92" class="outline-3">
+<h3 id="orgc1f1a92">[09:55] Homing por LinRS y sesión de control con watchdog</h3>
+<div class="outline-text-3" id="text-orgc1f1a92">
 <ul class="org-ul">
 <li><b>Homing por LinRS (09:35):</b> control word 0x0000 → 0x083F → 0x003F. Tardó 3,3 s y quedó <i>Homed</i>, sin errores.
 <ul class="org-ul">
@@ -111,9 +120,9 @@ botón PARAR, y apertura y cierre automáticos de la ventana. Cada lectura de es
 </ul>
 </div>
 </div>
-<div id="outline-container-org42751b4" class="outline-3">
-<h3 id="org42751b4">[10:40] Doble buffer en tiempo real con el drive LinMot: funciona</h3>
-<div class="outline-text-3" id="text-org42751b4">
+<div id="outline-container-orgba7b7f9" class="outline-3">
+<h3 id="orgba7b7f9">[10:40] Doble buffer en tiempo real con el drive LinMot: funciona</h3>
+<div class="outline-text-3" id="text-orgba7b7f9">
 <ul class="org-ul">
 <li><b>Antes de escribir nada en el drive: relevamiento y respaldo completos, solo lectura.</b> Quedaron en
 <code>Control del drive/respaldo_drive_2026-12-09/</code>. Contenido del drive:
@@ -161,7 +170,7 @@ Se resuelve reemplazando la tabla por entradas de &ldquo;fin&rdquo; antes de rec
 </ul></li>
 </ul>
 
-<div id="orgbcfef24" class="figure">
+<div id="orgb422da6" class="figure">
 <p><img src="../../../Assets/2026/12/Day_09/doble_buffer_1036.png" alt="doble_buffer_1036.png" />
 </p>
 </div>
@@ -182,15 +191,15 @@ Abajo, el log del servidor. Pendiente: agrandar el gráfico con escala automáti
 curva cargada&rdquo; que el servidor ejecute localmente, sin la latencia del túnel.</li>
 </ul>
 
-<div id="orgc95fc68" class="figure">
+<div id="org0a41918" class="figure">
 <p><img src="../../../Assets/2026/12/Day_09/monitor_drive_1040.png" alt="monitor_drive_1040.png" />
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-org3782330" class="outline-3">
-<h3 id="org3782330">[11:05] Doble buffer continuo: el drive reproduce las curvas 0,78 % más lento</h3>
-<div class="outline-text-3" id="text-org3782330">
+<div id="outline-container-org9ef691f" class="outline-3">
+<h3 id="org9ef691f">[11:05] Doble buffer continuo: el drive reproduce las curvas 0,78 % más lento</h3>
+<div class="outline-text-3" id="text-org9ef691f">
 <ul class="org-ul">
 <li><b>Prueba (<code>doble_buffer_continuo.py</code>, 11:04):</b> una señal larga, suma de 4 senos de 0,47–2,11 Hz y ≤ 10 mm pp, cortada en
 tramos de 8 s. Los tramos empalman en pleno movimiento y solo el último vuelve a 0. La CT alterna la curva A y la B, que
@@ -205,15 +214,15 @@ no de 1,069 s. Hay que confirmarlo con una medición.</li>
 </ul></li>
 </ul>
 
-<div id="org6ad7b2c" class="figure">
+<div id="org6555b9b" class="figure">
 <p><img src="../../../Assets/2026/12/Day_09/doble_buffer_continuo_1104.png" alt="doble_buffer_continuo_1104.png" />
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-org87d74a8" class="outline-3">
-<h3 id="org87d74a8">[11:40] Forzado JONSWAP tipo h20 de 2 h para el doble buffer: señal, controlador y pruebas en seco</h3>
-<div class="outline-text-3" id="text-org87d74a8">
+<div id="outline-container-org90efe8d" class="outline-3">
+<h3 id="org90efe8d">[11:40] Forzado JONSWAP tipo h20 de 2 h para el doble buffer: señal, controlador y pruebas en seco</h3>
+<div class="outline-text-3" id="text-org90efe8d">
 <ul class="org-ul">
 <li><b>Señal (<code>senal_jonswap_larga.py</code>):</b> una sola realización JONSWAP de 118 min (semilla 1), con el mismo tipo que la h20.
 <ul class="org-ul">
@@ -227,7 +236,7 @@ de retorno de la paleta (|v| ≤ 2,2 mm/s).</li>
 </ul></li>
 </ul>
 
-<div id="org2c0f1cd" class="figure">
+<div id="orgc2dcc96" class="figure">
 <p><img src="../../../Assets/2026/12/Day_09/jonswap_h20_2h_24tramos.png" alt="jonswap_h20_2h_24tramos.png" />
 </p>
 </div>
@@ -251,9 +260,9 @@ releyeron idénticos en ~90 s.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org0613e39" class="outline-3">
-<h3 id="org0613e39">[13:10] Seno de prueba: el drive no deja reescribir curvas con la CT en marcha → reescritura en el lugar</h3>
-<div class="outline-text-3" id="text-org0613e39">
+<div id="outline-container-org1a6812d" class="outline-3">
+<h3 id="org1a6812d">[13:10] Seno de prueba: el drive no deja reescribir curvas con la CT en marcha → reescritura en el lugar</h3>
+<div class="outline-text-3" id="text-org1a6812d">
 <ul class="org-ul">
 <li><b>Prueba (13:10, pedida por el usuario):</b> seno de 1 Hz y 10 mm pp, entre 0 y +10 mm desde el home, con
 <code>doble_buffer_continuo.py</code> (tramos de 8 s y la escala de 1,0078 ya corregida).
@@ -265,7 +274,7 @@ releyeron idénticos en ~90 s.</li>
 </ul></li>
 </ul>
 
-<div id="org5794282" class="figure">
+<div id="org5c3ab20" class="figure">
 <p><img src="../../../Assets/2026/12/Day_09/seno_prueba_1310.png" alt="seno_prueba_1310.png" />
 </p>
 </div>
@@ -306,9 +315,9 @@ Si pasa, se hace la corrida de 2 h. Para LinRS: S3.4 On y reiniciar el drive.
 </ul>
 </div>
 </div>
-<div id="outline-container-org4858a01" class="outline-3">
-<h3 id="org4858a01">[14:15] Reescritura en el lugar probada en el drive y pruebas de 3 min con la DAQ</h3>
-<div class="outline-text-3" id="text-org4858a01">
+<div id="outline-container-org6164a34" class="outline-3">
+<h3 id="org6164a34">[14:15] Reescritura en el lugar probada en el drive y pruebas de 3 min con la DAQ</h3>
+<div class="outline-text-3" id="text-org6164a34">
 <ul class="org-ul">
 <li><b>Prueba de senos (14:20):</b> 1 + 0,5 Hz, ≤ 10 mm pp, 5 tramos de ~25 s, reescribiendo las curvas <b>en el lugar</b> con la CT
 en marcha. Anduvo: rms 0,06–0,09 mm, uniones ≤ 0,8 mm, escala medida 1,00779.</li>
@@ -408,9 +417,9 @@ canal 1 (S3 del manuscrito) conectado. DAQ a 250 kHz.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org7902018" class="outline-3">
-<h3 id="org7902018">[15:25] Medición definitiva de 2 h: corte a los 11,5 min y arreglo</h3>
-<div class="outline-text-3" id="text-org7902018">
+<div id="outline-container-orgb5493c4" class="outline-3">
+<h3 id="orgb5493c4">[15:25] Medición definitiva de 2 h: corte a los 11,5 min y arreglo</h3>
+<div class="outline-text-3" id="text-orgb5493c4">
 <p>
 <img src="../../../Assets/2026/12/Day_09/puesto_definitiva_1522.jpg" alt="puesto_definitiva_1522.jpg" />
   <i>El puesto a las 15:22: el controlador del motor en el monitor del Labo, las S<sub>p</sub> de las pruebas en la notebook y la cuba atrás.</i>
@@ -434,9 +443,9 @@ inicio de la paleta en el archivo con precisión de ms.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org57bd481" class="outline-3">
-<h3 id="org57bd481">[15:51] Definitiva, 2.º intento: corriendo</h3>
-<div class="outline-text-3" id="text-org57bd481">
+<div id="outline-container-orgda0ef17" class="outline-3">
+<h3 id="orgda0ef17">[15:51] Definitiva, 2.º intento: corriendo</h3>
+<div class="outline-text-3" id="text-orgda0ef17">
 <ul class="org-ul">
 <li>Paleta desde las 15:51:17.607; DAQ <code>JONSWAP_BONNETON_395_2h_2.bin</code> (7320 s), con la paleta desde t ≈ 25,68 s del archivo.
 Fin del forzado ≈ 17:50:40.</li>
@@ -453,7 +462,7 @@ deriva en los dos con ~10 min.</li>
 </ul></li>
 </ul>
 
-<div id="orgb499634" class="figure">
+<div id="org6063e0c" class="figure">
 <p><img src="../../../Assets/2026/12/Day_09/comparacion_escalas_propias_1558.png" alt="comparacion_escalas_propias_1558.png" />
 </p>
 </div>
@@ -473,9 +482,9 @@ del forzado, unos 35 min.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgddb14b0" class="outline-3">
-<h3 id="orgddb14b0">[17:50] Medición de 2 h completa y primer análisis (cierre del día)</h3>
-<div class="outline-text-3" id="text-orgddb14b0">
+<div id="outline-container-orge54bc03" class="outline-3">
+<h3 id="orge54bc03">[17:50] Medición de 2 h completa y primer análisis (cierre del día)</h3>
+<div class="outline-text-3" id="text-orge54bc03">
 <ul class="org-ul">
 <li><b>Forzado completo:</b> los 24 tramos (119,3 min), 15:51:17–17:50:25. Las 22 reescrituras en el lugar en marcha salieron con
 la relectura idéntica y un margen de 93–164 s; no hubo ningún corte ni reintento. Desfase +6…+22 ms (escala medida 1,00780),
@@ -490,7 +499,7 @@ donde el f^−2 todavía no está establecido; la cola pesa ~1 % de Ẽ. A revis
 que se pegó con cinta (5048 s), estable hasta el final. Hm0 baja de 6,5 a 5,8 mm. ζ<sub>p</sub> estable en toda la corrida.</li>
 </ul>
 
-<div id="orgea618bf" class="figure">
+<div id="org9dc342e" class="figure">
 <p><img src="../../../Assets/2026/12/Day_09/ventanas_2h_1820.png" alt="ventanas_2h_1820.png" />
 </p>
 </div>
@@ -561,7 +570,7 @@ Posible falta de convergencia del 13/10 (su ζ<sub>6</sub> todavía bajaba: 0,80
 </p></li>
 </ul>
 
-<div id="orgab4b8be" class="figure">
+<div id="org93509b0" class="figure">
 <p><img src="../../../Assets/2026/12/Day_09/tramos_2h_1820.png" alt="tramos_2h_1820.png" />
 </p>
 </div>
@@ -572,9 +581,9 @@ frente a GitHub Pages; pasar los .bin al HDD. Análisis y figuras en <code>Sexta
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc958cb2" class="outline-3">
-<h3 id="orgc958cb2">[18:40] S<sub>p</sub> de 2 a 6 puntos de la medición de 2 h y escalas chicas</h3>
-<div class="outline-text-3" id="text-orgc958cb2">
+<div id="outline-container-orga70fae0" class="outline-3">
+<h3 id="orga70fae0">[18:40] S<sub>p</sub> de 2 a 6 puntos de la medición de 2 h y escalas chicas</h3>
+<div class="outline-text-3" id="text-orga70fae0">
 <ul class="org-ul">
 <li>S<sub>p</sub> de 3–6 puntos calculadas y guardadas (<code>Sexta iteración/Día 1/Mediciones analizadas/sp_npuntos_2h.npz</code>, junto con
 <code>sp_2h.npz</code> de 2 puntos), para las 2 h y el 13/10.</li>
@@ -586,7 +595,7 @@ todos los n con R² ≥ 0,998. Con 5 puntos (el δ<sup>(4)</sup> de Falcon): c1 
 c1 = 2 y c2 = 0,23 de Ricard &amp; Falcon (2023). Las dos mediciones casi iguales.</li>
 </ul>
 
-<div id="org8609f52" class="figure">
+<div id="orga41b8b0" class="figure">
 <p><img src="../../../Assets/2026/12/Day_09/zeta_npuntos_20_50_1900.png" alt="zeta_npuntos_20_50_1900.png" />
 </p>
 </div>
@@ -596,13 +605,13 @@ c1 = 2 y c2 = 0,23 de Ricard &amp; Falcon (2023). Las dos mediciones casi iguale
 </div>
 </div>
 </div>
-<div id="outline-container-org74c70c7" class="outline-2">
-<h2 id="org74c70c7">2026-12-10</h2>
-<div class="outline-text-2" id="text-org74c70c7">
+<div id="outline-container-orgf76271a" class="outline-2">
+<h2 id="orgf76271a">2026-12-10</h2>
+<div class="outline-text-2" id="text-orgf76271a">
 </div>
-<div id="outline-container-orgc4090c8" class="outline-3">
-<h3 id="orgc4090c8">[09:05] Sexta iteración, Día 2: preparación de mediciones de 3 min a distintas alturas</h3>
-<div class="outline-text-3" id="text-orgc4090c8">
+<div id="outline-container-org74db797" class="outline-3">
+<h3 id="org74db797">[09:05] Sexta iteración, Día 2: preparación de mediciones de 3 min a distintas alturas</h3>
+<div class="outline-text-3" id="text-org74db797">
 <p>
 Plan del usuario: mediciones de ~3 min con el mismo forzado que las pruebas de 3 min de ayer, cambiando la altura del agua entre
 una y otra. Carpeta <code>Sexta iteración/Día 2/</code> (README con registro por hora). Un solo sensor (canal 1), referencia en el canal 0.
@@ -618,9 +627,9 @@ seguimiento → CW 0x0000. Probado en el simulador: OK.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org00e90d1" class="outline-3">
-<h3 id="org00e90d1">[09:22] Medición 1 a ~3,5 cm (agua a la altura del plateau, acrílico en los costados)</h3>
-<div class="outline-text-3" id="text-org00e90d1">
+<div id="outline-container-orge77f1fe" class="outline-3">
+<h3 id="orge77f1fe">[09:22] Medición 1 a ~3,5 cm (agua a la altura del plateau, acrílico en los costados)</h3>
+<div class="outline-text-3" id="text-orge77f1fe">
 <p>
 SSH recuperado: en la compu de Windows el servicio <code>sshd</code> había desaparecido (OpenSSH seguía registrado en Windows Installer, por
 eso el instalador del pendrive fallaba con 1603); dejé <code>REPARAR_SSH.bat</code> en el pendrive. Curva única cargada en RAM (ID 2, 4751
@@ -642,12 +651,12 @@ Ventana de análisis = 60–180 s de la paleta (la misma parte del forzado que l
 </ul>
 
 
-<div id="org76ce720" class="figure">
+<div id="orge41a162" class="figure">
 <p><img src="../../../Assets/2026/12/Day_10/JONSWAP_3min_1_resumen.png" alt="JONSWAP_3min_1_resumen.png" />
 </p>
 </div>
 
-<div id="org3b210b5" class="figure">
+<div id="org38c3c0b" class="figure">
 <p><img src="../../../Assets/2026/12/Day_10/JONSWAP_3min_1_espectro_fig11.png" alt="JONSWAP_3min_1_espectro_fig11.png" />
 </p>
 </div>
@@ -655,6 +664,322 @@ Ventana de análisis = 60–180 s de la paleta (la misma parte del forzado que l
 <p>
 PDF: <a href="../../../Assets/2026/12/Day_10/JONSWAP_3min_1_analisis.pdf">../../../Assets/2026/12/Day_10/JONSWAP_3min_1_analisis.pdf</a>. Seguimiento de la paleta:
 <img src="../../../Assets/2026/12/Day_10/curva_unica_2026-12-10_091540_correr_JONSWAP_3min_1.png" alt="curva_unica_2026-12-10_091540_correr_JONSWAP_3min_1.png" />
+</p>
+</div>
+</div>
+<div id="outline-container-orga7d19e0" class="outline-3">
+<h3 id="orga7d19e0">[10:36] Tres sensores: qué forzado tiene cada medición del día</h3>
+<div class="outline-text-3" id="text-orga7d19e0">
+<p>
+Nivel ~3,5 cm en todas (a la altura del plateau). <b>Conclusión del usuario: esta altura de agua mata el flujo arriba del plateau y
+evita los rebotes</b> (junto con el acrílico blanco en los costados del canal). Desde las 09:43, los TRES sensores (canales 1, 2, 3;
+referencia en el 0), DAQ a 250 kHz.
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">medición (<code>Día 2/Mediciones/</code>)</th>
+<th scope="col" class="org-left">forzado (<code>Control del drive/senales/</code>)</th>
+<th scope="col" class="org-left">motor</th>
+<th scope="col" class="org-right">paleta (t0)</th>
+<th scope="col" class="org-left">DAQ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><code>JONSWAP_3min_1</code> (solo canal 1)</td>
+<td class="org-left">h20 semilla 1, primeros 180 s + bajada de 10 s (curva única)</td>
+<td class="org-left"><code>curva_unica.py</code></td>
+<td class="org-right">09:15:47.984</td>
+<td class="org-left">+3,9 s, 180 s</td>
+</tr>
+
+<tr>
+<td class="org-left">(borrada: vacía)</td>
+<td class="org-left">h20 semilla 1, 30 min (<code>jonswap_h20_30min_seed_1_6tramos</code>)</td>
+<td class="org-left">doble buffer, cortado a los 19 s</td>
+<td class="org-right">09:42:50.573</td>
+<td class="org-left">—</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>JONSWAP_30min_1</code> (prueba)</td>
+<td class="org-left">h20 semilla 1, 30 min, <b>cortada a 290 s</b></td>
+<td class="org-left">doble buffer <code>_test_sensores</code></td>
+<td class="org-right">09:44:48.692</td>
+<td class="org-left">+102,4 s, 189 s</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>JONSWAP_30min_2</code></td>
+<td class="org-left">h20 semilla 1, 30 min COMPLETA (6 tramos, 1789 s)</td>
+<td class="org-left">doble buffer <code>_JONSWAP_30min_2</code></td>
+<td class="org-right">09:58:12.943</td>
+<td class="org-left">−0,04 s, 1830 s</td>
+</tr>
+
+<tr>
+<td class="org-left"><code>JONSWAP_30min_3</code> (a lanzar)</td>
+<td class="org-left">h20 <b>semilla 2</b>, 30 min (<code>jonswap_h20_30min_seed_2_6tramos</code>, 1790 s)</td>
+<td class="org-left">doble buffer</td>
+<td class="org-right">—</td>
+<td class="org-left">1830 s</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+La semilla 2 (<code>senal_jonswap_larga.py --n-tramos 6 --semilla 2</code>): misma receta h20 (T<sub>p</sub> 1,069 s, H<sub>m0</sub> 42,9 mm, γ 3,3, banda
+0,5–3 f<sub>p</sub>), otras fases; x 0–101 mm, |v| ≤ 295 mm/s, |a| ≤ 2262 mm/s² (semilla 1: 94 / 257 / 1960).
+</p>
+
+<p>
+Análisis (<code>Día 2/Códigos/</code>, calibración del 13/10; se probó la del 01/12 y el usuario volvió a la del 13/10): profundidades estimadas
+S1 38,0, S2 26,8, S3 5,6 mm (la del paper − 4,5 mm; medido a mano en S3 ~6–7 mm). Contador de olas con histéresis 4 σ del ruido de
+alta frecuencia de cada canal (con los tres sensores el ruido es el doble que el 13/10 y partía olas: 35 % de &ldquo;olas&rdquo; de T &lt; 0,2 s).
+Prueba <code>JONSWAP_30min_1</code>: S3 f<sub>ν</sub> = 4,52 ± 0,08 Hz, R<sub>B</sub> 151 (corrida 1: 4,58 ± 0,08); S1 con casi nada de energía en el f<sub>p</sub> de diseño
+(pico en 1,40 Hz). Pendiente de hoy: un punto de calibración para ubicar cada sensor en la calibración del 01/12.
+</p>
+</div>
+</div>
+<div id="outline-container-orgac36eb7" class="outline-3">
+<h3 id="orgac36eb7">[11:07] Calibración propia del día: llenado filmado y escalones en el vaciado</h3>
+<div class="outline-text-3" id="text-orgac36eb7">
+<p>
+Llenado con los tres sensores midiendo (<code>calibracion_1012.bin</code>) y video del nivel contra la regla, sincronizados con dos sacudones del
+usuario (t<sub>DAQ</sub> = t<sub>video</sub> + 57,86 ± 0,05 s). El video no sirve para la pendiente: el menisco cambia de forma al avanzar el agua y el
+llenado no es cuasiestático (la subida llega primero del lado de la manguera y viaja por la cuba). Decisión del usuario: escalones en
+el vaciado, como siempre.
+</p>
+
+<p>
+Escalones (<code>calibracion_escalones_1012.bin</code>, 6 escalones con fotos de la regla; nivel leído en la superficie plana, 4,28 → 3,71 cm):
+A [rad/cm] S1 −0,0448 ± 0,0015, S2 −0,0224 ± 0,0007, S3 −0,0236 ± 0,0007 (R² 0,987–0,990; residuos comunes a los tres = lectura del nivel).
+Respecto del 13/10: S1 ×1,01, S2 ×1,06, <b>S3 ×1,15</b> (la del 13/10 sobreestimaba Δh en S3). Desde ahí todo el día con <code>CALIB=escalones</code>
+(sufijo <code>_cal1012</code>). Con ella la nube de S3 en la Fig. 6 queda apoyada sobre Miche (~4 % de olas por encima, como el 13/10).
+</p>
+
+
+<div id="org8679a90" class="figure">
+<p><img src="../../../Assets/2026/12/Day_10/calibracion_1012_escalones.png" alt="calibracion_1012_escalones.png" />
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org5cf238c" class="outline-3">
+<h3 id="org5cf238c">[11:53] Semilla 2 de 30 min y combinada de 1 h (semillas 1 + 2)</h3>
+<div class="outline-text-3" id="text-org5cf238c">
+<p>
+Semilla 2 (<code>JONSWAP_30min_3</code>, paleta 10:37:34) completa, sin cortes. El f<sub>m</sub> de S3 cambia mucho con la semilla (1,14 → 0,88 Hz) con S1
+igual (1,64 / 1,62 Hz): con la semilla 2 llegan menos olas separadas a S3.
+</p>
+
+<p>
+Combinada <code>JONSWAP_30min_2y3</code> (57 min, nivel ~3,5 cm, cal. escalones): S3 3209 olas, f<sub>m</sub> 1,02 Hz, partido f<sub>ν</sub> 6,1 ± 0,5 Hz, f<sub>c</sub> 5,3 ± 0,15 Hz,
+β −3,47 (con f<sub>c</sub> &lt; f<sub>ν</sub> el codo queda poco determinado). S<sub>p</sub> de S3, 2 puntos, ventana propia 102–492 ms: ζ<sub>1</sub>…ζ<sub>6</sub> = 0,47 0,74 0,85 0,89 0,90 0,89.
+Iribarren S1: 5445 olas, ⟨ξ⟩ 0,38, spilling 90 %.
+PDF: <a href="../../../Assets/2026/12/Day_10/JONSWAP_30min_2y3_cal1012_analisis.pdf">../../../Assets/2026/12/Day_10/JONSWAP_30min_2y3_cal1012_analisis.pdf</a>
+</p>
+</div>
+</div>
+<div id="outline-container-org4bd57ea" class="outline-3">
+<h3 id="org4bd57ea">[12:16] Forzado de 0,1 Hz (descartado), nivel a 3,6 cm y codo del espectro</h3>
+<div class="outline-text-3" id="text-org4bd57ea">
+<ul class="org-ul">
+<li>11:45: se cerró la sesión de Cinnamon y se llevó la terminal (quedó cortada la carga en seco de la semilla 3; el servidor del drive en
+Windows quedó huérfano, motor sin corriente → <code>taskkill</code>).</li>
+<li>Forzado JONSWAP con f<sub>p</sub> = 0,1 Hz para alargar el rango inercial (<code>senal_baja_frecuencia.py</code>): &ldquo;el motor se mueve pero genera poco y
+nada&rdquo; (λ<sub>p</sub> ≈ 3 × cuba). Cortado a los 64 s; descartado por el tamaño de la cuba.</li>
+<li>El usuario subió el nivel a ≈ 3,6 cm. <code>JONSWAP_3min_2</code> (3 min, mismo tramo de forzado que <code>JONSWAP_3min_1</code>): S3 f<sub>ν</sub> 5,62 ± 0,16 Hz
+(a 3,5 cm: 4,58) con el mismo H<sub>m0</sub>/h = 0,66; frente más empinado, rompe más cerca de S3 (lo que intuyó el usuario). Solo 132 s: indicativo.</li>
+<li>¿El codo del csch² es falta de convergencia? No: el ajuste partido es estable desde 6 min de registro. Lo que no es csch² es la cola
+(ley de potencia f<sup>−3,5</sup> en vez de exponencial), no el codo.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orga44a295" class="outline-3">
+<h3 id="orga44a295">[16:05] S<sub>p</sub> de S3 en dos regímenes (combinada de 1 h), n = 2–6 puntos</h3>
+<div class="outline-text-3" id="text-orga44a295">
+<p>
+Ajuste por separado de cada régimen, con hueco de transición (rangos sacados de la pendiente local, sin usar f<sub>ν</sub> ni f<sub>m</sub>):
+</p>
+<ul class="org-ul">
+<li>n = 2: chico 9–20 ms ζ<sub>1</sub>…ζ<sub>6</sub> = 0,67 1,49 2,36 3,12 3,81 4,45; grande 224–492 ms 0,30 0,55 0,65 0,63 0,53 0,39 (no satura).</li>
+<li>n = 4–6: chico 20–46 ms ζ<sub>p</sub> ≈ p (señal suave); grande 130–308 ms ≈ 0,77 1,16 1,4–1,5 1,6–1,7 1,8–1,9 1,9–2,1 (cóncava, sin saturar).</li>
+<li>Cruce de las rectas: p = 2 en ≈ 145 ms (a la derecha de 1/2f<sub>ν</sub> = 104 ms); p ≥ 3 en 63–96 ms.</li>
+</ul>
+<p>
+PDF: <a href="../../../Assets/2026/12/Day_10/JONSWAP_30min_2y3_cal1012_sp_regimenes_n2a6.pdf">../../../Assets/2026/12/Day_10/JONSWAP_30min_2y3_cal1012_sp_regimenes_n2a6.pdf</a>
+</p>
+</div>
+</div>
+<div id="outline-container-org4596ab5" class="outline-3">
+<h3 id="org4596ab5">[16:35] Picos en los bordes de bloque de la demodulación</h3>
+<div class="outline-text-3" id="text-org4596ab5">
+<p>
+El lock-in demodula en bloques de 30 s y deja un salto en cada borde (1,6 mm de mediana, máx. 5,3 mm, en ±5 ms). Pedido del usuario:
+sacar TODOS los incrementos que tocan un borde (±10 ms). En la 2 h del 09/12: ventana propia sin cambios (≤ 0,01); 20–50 ms casi igual;
+por debajo de ~15 ms cambia mucho (los picos aplanaban S<sub>p</sub>; sin ellos n = 2 sube a ζ<sub>6</sub> ≈ 5 en 2–5 ms, señal suave).
+Las series de hoy ya interpolaban ±5 ms alrededor de cada borde: la combinada de la mañana NO estaba contaminada (rehecha: idéntica).
+Desde ahora las S<sub>p</sub> excluyen siempre esos incrementos, y ⟨ζ<sub>p</sub>⟩ en la ventana es la pendiente de la cuerda (no depende de la grilla de τ).
+PDF (2 h del 09/12): <a href="../../../Assets/2026/12/Day_10/JONSWAP_BONNETON_395_2h_2_sp_sin_bordes.pdf">../../../Assets/2026/12/Day_10/JONSWAP_BONNETON_395_2h_2_sp_sin_bordes.pdf</a>
+</p>
+</div>
+</div>
+<div id="outline-container-orgb1a755f" class="outline-3">
+<h3 id="orgb1a755f">[17:00] Nivel de la tarde y rampa corrida 20 mm</h3>
+<div class="outline-text-3" id="text-orgb1a755f">
+<ul class="org-ul">
+<li>El usuario subió el nivel ~2 mm al mediodía. Por las fotos de la regla: mañana 34,7 mm, tarde 36,6 mm (+1,9 ± 0,4 mm) → nivel 3,66 cm.</li>
+<li>El usuario: los sensores están en su lugar del 13/10 (tornillos y foto del setup), pero <b>la rampa quedó corrida exactamente 20 mm hacia
+la pared final</b>: se usó el otro agujero del perfil 2020 de referencia (están corridos un ancho de perfil). Con la pendiente 0,035, eso
+agrega 0,7 mm bajo S2 y S3.</li>
+<li>Profundidades estimadas: S1 39,6, S2 29,1, S3 7,9 mm. <b>PROVISORIAS</b>: S3 es crítica (±1 mm cambia mucho las olas sobre Miche en la
+Fig. 6); el usuario mide las profundidades locales al terminar la paleta.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orge68571b" class="outline-3">
+<h3 id="orge68571b">[17:20] Medición larga semilla 3 (~2 h): dos cortes y cómo se completa</h3>
+<div class="outline-text-3" id="text-orge68571b">
+<p>
+Objetivo del usuario: algo más de ~100 min, un orden más que los ~10 min que se venían usando. <b>Lo más probable (usuario): esta sea la
+medición definitiva del manuscrito.</b> Forzado <code>jonswap_h20_118min_seed_3_24tramos</code> (doble buffer), nivel 3,66 cm.
+</p>
+<ul class="org-ul">
+<li>Paleta 15:33:46.169. <b>Corte 1</b> (15:56, a los 22,7 min): el controlador paró por seguridad (error de seguimiento 7,5 mm × 5 lecturas
+justo después de escribir el tramo 5; el desfase saltó de +6 a +142 ms). Motor en estado seguro.</li>
+<li><b>Resto</b> relanzado 16:07:26.432 desde 1363,7 s de la señal (rampa de entrada de 10 s), con tolerancias más anchas (<code>--tol 10 --n-fallas 15</code>).</li>
+<li><b>Corte 2</b> (16:43:57): se cayó la DAQ, <b>cable USB flojo</b> (lo identificó el usuario). La paleta siguió; DAQ reiniciada por software
+y relanzada en <code>JONSWAP_2h_semilla_3_resto_c.bin</code> desde 16:52:19 → 8 min 22 s sin registrar.</li>
+<li>Sin compensar: ~109 min útiles (21,6 + 35,5 + ~51,6). <b>Compensación</b> (13,2 min, <code>senal_compensar.py</code>): repite los dos tramos perdidos
+de la misma realización (señal 1344,5–1412,7 s y 3527–4025 s, cada uno con 60 s previos que se descartan, rampas de 10 s) → ~118 min.
+El controlador ahora puede cargar y esperar (<code>--esperar-archivo</code>, probado en el simulador): carga mientras el usuario mide las
+profundidades y el homing y el arranque recién van con el Enter de la DAQ.</li>
+<li>Desde hoy, en cada medición se vigilan el motor Y el crecimiento del archivo de la DAQ.</li>
+<li>El análisis de <code>resto_c</code>, de la compensación y la combinada completa queda para otro día.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orge2ca2ab" class="outline-3">
+<h3 id="orge2ca2ab">[17:25] Semilla 3: análisis de las dos primeras partes (57 min) e Iribarren en log</h3>
+<div class="outline-text-3" id="text-orge2ca2ab">
+<p>
+Nivel 3,66 cm, cal. escalones, S<sub>p</sub> sin bordes de bloque.
+</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">S3</th>
+<th scope="col" class="org-left">21 min (<code>semilla_3</code>)</th>
+<th scope="col" class="org-left">35,5 min (<code>resto</code>)</th>
+<th scope="col" class="org-left">combinada 57 min</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">olas</td>
+<td class="org-left">1641</td>
+<td class="org-left">2517</td>
+<td class="org-left">4158</td>
+</tr>
+
+<tr>
+<td class="org-left">f<sub>m</sub> [Hz]</td>
+<td class="org-left">1,32</td>
+<td class="org-left">1,24</td>
+<td class="org-left">1,27</td>
+</tr>
+
+<tr>
+<td class="org-left">partido f<sub>ν</sub> / f<sub>c</sub> [Hz]</td>
+<td class="org-left">5,57 / 17,1</td>
+<td class="org-left">5,74 / 16,9</td>
+<td class="org-left">5,76 / 17,2</td>
+</tr>
+
+<tr>
+<td class="org-left">β</td>
+<td class="org-left">−3,47</td>
+<td class="org-left">−3,59</td>
+<td class="org-left">−3,53</td>
+</tr>
+
+<tr>
+<td class="org-left">ζ<sub>1</sub>…ζ<sub>6</sub>, n = 2 (ventana propia)</td>
+<td class="org-left">0,52 0,71 0,71 0,66 0,60 0,54</td>
+<td class="org-left">0,51 0,69 0,69 0,64 0,59 0,55</td>
+<td class="org-left">0,52 0,71 0,71 0,66 0,61 0,56</td>
+</tr>
+
+<tr>
+<td class="org-left">ζ<sub>1</sub>…ζ<sub>6</sub>, n = 6</td>
+<td class="org-left">0,67 … 1,68</td>
+<td class="org-left">0,69 … 1,89</td>
+<td class="org-left">0,69 1,03 1,27 1,47 1,65 1,82</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Las dos partes coinciden dentro de ~0,02 (ζ<sub>p</sub> y f<sub>ν</sub>). Falcon en 20–50 ms, n = 2: c1 0,90, c2 0,23 en las dos.
+Iribarren S1: 5270 olas, ⟨ξ⟩ 0,38, spilling 90 %. Fig. 6: S3 con &lt; 1 % de olas sobre Miche (12/1641 y 13/2512), H/h mediana 0,46 (provisorio hasta medir la profundidad).
+</p>
+
+<p>
+Intervalo elegido por el usuario (paleta 134,6–145,8 s, pasabajos 30 Hz): S1 casi simétrica, S2 intermedia, S3 en dientes de sierra.
+</p>
+
+<div id="org86c7daa" class="figure">
+<p><img src="../../../Assets/2026/12/Day_10/JONSWAP_2h_semilla_3_cal1012_serie_134.6-145.8s_30Hz.png" alt="JONSWAP_2h_semilla_3_cal1012_serie_134.6-145.8s_30Hz.png" />
+</p>
+</div>
+
+<div id="orgf5e56ff" class="figure">
+<p><img src="../../../Assets/2026/12/Day_10/JONSWAP_2h_semilla_3_y_resto_cal1012_F11_espectro_teorico.png" alt="JONSWAP_2h_semilla_3_y_resto_cal1012_F11_espectro_teorico.png" />
+</p>
+</div>
+
+<p>
+Iribarren en log (pedido del usuario): la log-normal ajustada en lineal (Fig. 7) subestima la cola de plunging (×5 en ξ ≈ 0,75–0,8).
+Ajustada en log da σ 0,236, igual que la de máxima verosimilitud (0,237), pero queda baja en el pico (χ²<sub>ν</sub> lineal 10,8 / log 13,0 contra
+5,7 / 20,9). La otra distribución de Tayfun (2006, Ec. 14: Weibull en la pendiente → Fréchet en ξ) es mucho peor (KS D 0,143 contra 0,026):
+cola demasiado pesada. La cola real queda entre las dos; ninguna pasa el KS con 5270 olas.
+</p>
+
+<div id="orgcdcf1a7" class="figure">
+<p><img src="../../../Assets/2026/12/Day_10/JONSWAP_2h_semilla_3_y_resto_cal1012_F7_iribarren_modelos.png" alt="JONSWAP_2h_semilla_3_y_resto_cal1012_F7_iribarren_modelos.png" />
+</p>
+</div>
+
+<p>
+PDF de la combinada: <a href="../../../Assets/2026/12/Day_10/JONSWAP_2h_semilla_3_y_resto_cal1012_analisis.pdf">../../../Assets/2026/12/Day_10/JONSWAP_2h_semilla_3_y_resto_cal1012_analisis.pdf</a>
 </p>
 </div>
 </div>

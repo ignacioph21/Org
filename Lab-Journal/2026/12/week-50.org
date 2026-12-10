@@ -296,3 +296,117 @@ Ventana de análisis = 60–180 s de la paleta (la misma parte del forzado que l
 
 PDF: [[file:../../../Assets/2026/12/Day_10/JONSWAP_3min_1_analisis.pdf]]. Seguimiento de la paleta:
 [[file:../../../Assets/2026/12/Day_10/curva_unica_2026-12-10_091540_correr_JONSWAP_3min_1.png]]
+** [10:36] Tres sensores: qué forzado tiene cada medición del día
+Nivel ~3,5 cm en todas (a la altura del plateau). *Conclusión del usuario: esta altura de agua mata el flujo arriba del plateau y
+evita los rebotes* (junto con el acrílico blanco en los costados del canal). Desde las 09:43, los TRES sensores (canales 1, 2, 3;
+referencia en el 0), DAQ a 250 kHz.
+
+| medición (=Día 2/Mediciones/=) | forzado (=Control del drive/senales/=)                    | motor                         | paleta (t0)  | DAQ                      |
+|--------------------------------+-----------------------------------------------------------+-------------------------------+--------------+--------------------------|
+| =JONSWAP_3min_1= (solo canal 1) | h20 semilla 1, primeros 180 s + bajada de 10 s (curva única) | =curva_unica.py=              | 09:15:47.984 | +3,9 s, 180 s             |
+| (borrada: vacía)               | h20 semilla 1, 30 min (=jonswap_h20_30min_seed_1_6tramos=) | doble buffer, cortado a los 19 s | 09:42:50.573 | —                        |
+| =JONSWAP_30min_1= (prueba)      | h20 semilla 1, 30 min, *cortada a 290 s*                  | doble buffer =_test_sensores= | 09:44:48.692 | +102,4 s, 189 s           |
+| =JONSWAP_30min_2=               | h20 semilla 1, 30 min COMPLETA (6 tramos, 1789 s)          | doble buffer =_JONSWAP_30min_2= | 09:58:12.943 | −0,04 s, 1830 s           |
+| =JONSWAP_30min_3= (a lanzar)    | h20 *semilla 2*, 30 min (=jonswap_h20_30min_seed_2_6tramos=, 1790 s) | doble buffer               | —            | 1830 s                   |
+
+La semilla 2 (=senal_jonswap_larga.py --n-tramos 6 --semilla 2=): misma receta h20 (T_p 1,069 s, H_{m0} 42,9 mm, γ 3,3, banda
+0,5–3 f_p), otras fases; x 0–101 mm, |v| ≤ 295 mm/s, |a| ≤ 2262 mm/s² (semilla 1: 94 / 257 / 1960).
+
+Análisis (=Día 2/Códigos/=, calibración del 13/10; se probó la del 01/12 y el usuario volvió a la del 13/10): profundidades estimadas
+S1 38,0, S2 26,8, S3 5,6 mm (la del paper − 4,5 mm; medido a mano en S3 ~6–7 mm). Contador de olas con histéresis 4 σ del ruido de
+alta frecuencia de cada canal (con los tres sensores el ruido es el doble que el 13/10 y partía olas: 35 % de "olas" de T < 0,2 s).
+Prueba =JONSWAP_30min_1=: S3 f_ν = 4,52 ± 0,08 Hz, R_B 151 (corrida 1: 4,58 ± 0,08); S1 con casi nada de energía en el f_p de diseño
+(pico en 1,40 Hz). Pendiente de hoy: un punto de calibración para ubicar cada sensor en la calibración del 01/12.
+** [11:07] Calibración propia del día: llenado filmado y escalones en el vaciado
+Llenado con los tres sensores midiendo (=calibracion_1012.bin=) y video del nivel contra la regla, sincronizados con dos sacudones del
+usuario (t_DAQ = t_video + 57,86 ± 0,05 s). El video no sirve para la pendiente: el menisco cambia de forma al avanzar el agua y el
+llenado no es cuasiestático (la subida llega primero del lado de la manguera y viaja por la cuba). Decisión del usuario: escalones en
+el vaciado, como siempre.
+
+Escalones (=calibracion_escalones_1012.bin=, 6 escalones con fotos de la regla; nivel leído en la superficie plana, 4,28 → 3,71 cm):
+A [rad/cm] S1 −0,0448 ± 0,0015, S2 −0,0224 ± 0,0007, S3 −0,0236 ± 0,0007 (R² 0,987–0,990; residuos comunes a los tres = lectura del nivel).
+Respecto del 13/10: S1 ×1,01, S2 ×1,06, *S3 ×1,15* (la del 13/10 sobreestimaba Δh en S3). Desde ahí todo el día con =CALIB=escalones=
+(sufijo =_cal1012=). Con ella la nube de S3 en la Fig. 6 queda apoyada sobre Miche (~4 % de olas por encima, como el 13/10).
+
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_10/calibracion_1012_escalones.png]]
+** [11:53] Semilla 2 de 30 min y combinada de 1 h (semillas 1 + 2)
+Semilla 2 (=JONSWAP_30min_3=, paleta 10:37:34) completa, sin cortes. El f_m de S3 cambia mucho con la semilla (1,14 → 0,88 Hz) con S1
+igual (1,64 / 1,62 Hz): con la semilla 2 llegan menos olas separadas a S3.
+
+Combinada =JONSWAP_30min_2y3= (57 min, nivel ~3,5 cm, cal. escalones): S3 3209 olas, f_m 1,02 Hz, partido f_ν 6,1 ± 0,5 Hz, f_c 5,3 ± 0,15 Hz,
+β −3,47 (con f_c < f_ν el codo queda poco determinado). S_p de S3, 2 puntos, ventana propia 102–492 ms: ζ_1…ζ_6 = 0,47 0,74 0,85 0,89 0,90 0,89.
+Iribarren S1: 5445 olas, ⟨ξ⟩ 0,38, spilling 90 %.
+PDF: [[file:../../../Assets/2026/12/Day_10/JONSWAP_30min_2y3_cal1012_analisis.pdf]]
+** [12:16] Forzado de 0,1 Hz (descartado), nivel a 3,6 cm y codo del espectro
+- 11:45: se cerró la sesión de Cinnamon y se llevó la terminal (quedó cortada la carga en seco de la semilla 3; el servidor del drive en
+  Windows quedó huérfano, motor sin corriente → =taskkill=).
+- Forzado JONSWAP con f_p = 0,1 Hz para alargar el rango inercial (=senal_baja_frecuencia.py=): "el motor se mueve pero genera poco y
+  nada" (λ_p ≈ 3 × cuba). Cortado a los 64 s; descartado por el tamaño de la cuba.
+- El usuario subió el nivel a ≈ 3,6 cm. =JONSWAP_3min_2= (3 min, mismo tramo de forzado que =JONSWAP_3min_1=): S3 f_ν 5,62 ± 0,16 Hz
+  (a 3,5 cm: 4,58) con el mismo H_{m0}/h = 0,66; frente más empinado, rompe más cerca de S3 (lo que intuyó el usuario). Solo 132 s: indicativo.
+- ¿El codo del csch² es falta de convergencia? No: el ajuste partido es estable desde 6 min de registro. Lo que no es csch² es la cola
+  (ley de potencia f^{−3,5} en vez de exponencial), no el codo.
+** [16:05] S_p de S3 en dos regímenes (combinada de 1 h), n = 2–6 puntos
+Ajuste por separado de cada régimen, con hueco de transición (rangos sacados de la pendiente local, sin usar f_ν ni f_m):
+- n = 2: chico 9–20 ms ζ_1…ζ_6 = 0,67 1,49 2,36 3,12 3,81 4,45; grande 224–492 ms 0,30 0,55 0,65 0,63 0,53 0,39 (no satura).
+- n = 4–6: chico 20–46 ms ζ_p ≈ p (señal suave); grande 130–308 ms ≈ 0,77 1,16 1,4–1,5 1,6–1,7 1,8–1,9 1,9–2,1 (cóncava, sin saturar).
+- Cruce de las rectas: p = 2 en ≈ 145 ms (a la derecha de 1/2f_ν = 104 ms); p ≥ 3 en 63–96 ms.
+PDF: [[file:../../../Assets/2026/12/Day_10/JONSWAP_30min_2y3_cal1012_sp_regimenes_n2a6.pdf]]
+** [16:35] Picos en los bordes de bloque de la demodulación
+El lock-in demodula en bloques de 30 s y deja un salto en cada borde (1,6 mm de mediana, máx. 5,3 mm, en ±5 ms). Pedido del usuario:
+sacar TODOS los incrementos que tocan un borde (±10 ms). En la 2 h del 09/12: ventana propia sin cambios (≤ 0,01); 20–50 ms casi igual;
+por debajo de ~15 ms cambia mucho (los picos aplanaban S_p; sin ellos n = 2 sube a ζ_6 ≈ 5 en 2–5 ms, señal suave).
+Las series de hoy ya interpolaban ±5 ms alrededor de cada borde: la combinada de la mañana NO estaba contaminada (rehecha: idéntica).
+Desde ahora las S_p excluyen siempre esos incrementos, y ⟨ζ_p⟩ en la ventana es la pendiente de la cuerda (no depende de la grilla de τ).
+PDF (2 h del 09/12): [[file:../../../Assets/2026/12/Day_10/JONSWAP_BONNETON_395_2h_2_sp_sin_bordes.pdf]]
+** [17:00] Nivel de la tarde y rampa corrida 20 mm
+- El usuario subió el nivel ~2 mm al mediodía. Por las fotos de la regla: mañana 34,7 mm, tarde 36,6 mm (+1,9 ± 0,4 mm) → nivel 3,66 cm.
+- El usuario: los sensores están en su lugar del 13/10 (tornillos y foto del setup), pero *la rampa quedó corrida exactamente 20 mm hacia
+  la pared final*: se usó el otro agujero del perfil 2020 de referencia (están corridos un ancho de perfil). Con la pendiente 0,035, eso
+  agrega 0,7 mm bajo S2 y S3.
+- Profundidades estimadas: S1 39,6, S2 29,1, S3 7,9 mm. *PROVISORIAS*: S3 es crítica (±1 mm cambia mucho las olas sobre Miche en la
+  Fig. 6); el usuario mide las profundidades locales al terminar la paleta.
+** [17:20] Medición larga semilla 3 (~2 h): dos cortes y cómo se completa
+Objetivo del usuario: algo más de ~100 min, un orden más que los ~10 min que se venían usando. *Lo más probable (usuario): esta sea la
+medición definitiva del manuscrito.* Forzado =jonswap_h20_118min_seed_3_24tramos= (doble buffer), nivel 3,66 cm.
+- Paleta 15:33:46.169. *Corte 1* (15:56, a los 22,7 min): el controlador paró por seguridad (error de seguimiento 7,5 mm × 5 lecturas
+  justo después de escribir el tramo 5; el desfase saltó de +6 a +142 ms). Motor en estado seguro.
+- *Resto* relanzado 16:07:26.432 desde 1363,7 s de la señal (rampa de entrada de 10 s), con tolerancias más anchas (=--tol 10 --n-fallas 15=).
+- *Corte 2* (16:43:57): se cayó la DAQ, *cable USB flojo* (lo identificó el usuario). La paleta siguió; DAQ reiniciada por software
+  y relanzada en =JONSWAP_2h_semilla_3_resto_c.bin= desde 16:52:19 → 8 min 22 s sin registrar.
+- Sin compensar: ~109 min útiles (21,6 + 35,5 + ~51,6). *Compensación* (13,2 min, =senal_compensar.py=): repite los dos tramos perdidos
+  de la misma realización (señal 1344,5–1412,7 s y 3527–4025 s, cada uno con 60 s previos que se descartan, rampas de 10 s) → ~118 min.
+  El controlador ahora puede cargar y esperar (=--esperar-archivo=, probado en el simulador): carga mientras el usuario mide las
+  profundidades y el homing y el arranque recién van con el Enter de la DAQ.
+- Desde hoy, en cada medición se vigilan el motor Y el crecimiento del archivo de la DAQ.
+- El análisis de =resto_c=, de la compensación y la combinada completa queda para otro día.
+** [17:25] Semilla 3: análisis de las dos primeras partes (57 min) e Iribarren en log
+Nivel 3,66 cm, cal. escalones, S_p sin bordes de bloque.
+
+| S3                           | 21 min (=semilla_3=) | 35,5 min (=resto=) | combinada 57 min |
+|------------------------------+----------------------+--------------------+------------------|
+| olas                         | 1641                 | 2517               | 4158             |
+| f_m [Hz]                     | 1,32                 | 1,24               | 1,27             |
+| partido f_ν / f_c [Hz]       | 5,57 / 17,1          | 5,74 / 16,9        | 5,76 / 17,2      |
+| β                            | −3,47                | −3,59              | −3,53            |
+| ζ_1…ζ_6, n = 2 (ventana propia) | 0,52 0,71 0,71 0,66 0,60 0,54 | 0,51 0,69 0,69 0,64 0,59 0,55 | 0,52 0,71 0,71 0,66 0,61 0,56 |
+| ζ_1…ζ_6, n = 6               | 0,67 … 1,68          | 0,69 … 1,89        | 0,69 1,03 1,27 1,47 1,65 1,82 |
+
+Las dos partes coinciden dentro de ~0,02 (ζ_p y f_ν). Falcon en 20–50 ms, n = 2: c1 0,90, c2 0,23 en las dos.
+Iribarren S1: 5270 olas, ⟨ξ⟩ 0,38, spilling 90 %. Fig. 6: S3 con < 1 % de olas sobre Miche (12/1641 y 13/2512), H/h mediana 0,46 (provisorio hasta medir la profundidad).
+
+Intervalo elegido por el usuario (paleta 134,6–145,8 s, pasabajos 30 Hz): S1 casi simétrica, S2 intermedia, S3 en dientes de sierra.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_10/JONSWAP_2h_semilla_3_cal1012_serie_134.6-145.8s_30Hz.png]]
+#+ATTR_ORG: :width 500
+[[file:../../../Assets/2026/12/Day_10/JONSWAP_2h_semilla_3_y_resto_cal1012_F11_espectro_teorico.png]]
+
+Iribarren en log (pedido del usuario): la log-normal ajustada en lineal (Fig. 7) subestima la cola de plunging (×5 en ξ ≈ 0,75–0,8).
+Ajustada en log da σ 0,236, igual que la de máxima verosimilitud (0,237), pero queda baja en el pico (χ²_ν lineal 10,8 / log 13,0 contra
+5,7 / 20,9). La otra distribución de Tayfun (2006, Ec. 14: Weibull en la pendiente → Fréchet en ξ) es mucho peor (KS D 0,143 contra 0,026):
+cola demasiado pesada. La cola real queda entre las dos; ninguna pasa el KS con 5270 olas.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_10/JONSWAP_2h_semilla_3_y_resto_cal1012_F7_iribarren_modelos.png]]
+
+PDF de la combinada: [[file:../../../Assets/2026/12/Day_10/JONSWAP_2h_semilla_3_y_resto_cal1012_analisis.pdf]]
