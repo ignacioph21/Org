@@ -449,3 +449,32 @@ Iribarren y la CWD de la semilla 3.
   también ahí (es del montaje, no del vaciado). Debajo de ~10 Hz la cola no es ruido sino olas residuales (1–6 min tras la paleta): para
   el apéndice va la versión de los plateaus.
 - Se desarman la rampa y los sensores; la cuba queda con agua. Fin del día.
+* 2026-12-11
+** [12:30] Semilla 3: =resto_c= demodulado y dos correcciones antes de juntar
+- =resto_c= demodulado entero (tres canales, 3248 s). Ventana hasta el fin de la señal del resto menos la bajada de 10 s (5785,7 s de paleta).
+- *Primer bloque del lock-in*: el lock-in arranca sin estado y el primer bloque de 30 s de cada archivo termina con un artefacto (S1
+  hasta 6,6 mm durante 76 ms; S3 9 ms). En =resto_c= caía dentro de la ventana e inventaba olas en S1 (el σ del Iribarren saltaba de
+  0,24 a 0,36). Ahora cada parte empieza 30,5 s después del inicio del archivo; las partes 1 y 2 no cambian.
+- *Deriva lenta del nivel medio de los sensores* (parte 3: S1 +2 mm, S2 +1,3, S3 −0,8 mm en 50 min; signos distintos, no es el agua):
+  bajaba la asimetría de S1 (0,28 → 0,08) e inventaba olas largas. Se saca con un pasaaltos de 0,01 Hz por parte.
+** [13:50] Semilla 3 completa (108 min): resultados finales y la zona central con n ≥ 3
+PDF con todo: [[file:../../../Assets/2026/12/Day_11/semilla3_completa.pdf]]
+- *Las tres partes son la misma medición*: f_ν 5,55/5,61/5,49 Hz, H_m0 de S3 4,50/4,30/4,33 mm, S_k 0,61/0,60/0,57. La dispersión de
+  f_ν entre partes (0,06 Hz) es la incerteza realista (el error formal es 0,02).
+- *Todo junto (S3)*: f_m 1,344 Hz (8435 olas), f_ν = 5,66 ± 0,02 Hz, cola f^−3,46 desde 16,9 Hz, R_B 166 (13/10: 120).
+  Iribarren en S1: σ log-normal 0,214 ± 0,001, KS 0,025 (Fréchet 0,29). Fig. 6 con todos los puntos adentro (sin el 13/10 en gris).
+- *Zona central con n ≥ 3: existe*. En τ* ≈ 145 ms (0,82–0,86 del centro de la ventana 84–372 ms), ζ_2…ζ_6 quedan entre 0,83 y 1,15,
+  con rms(ζ_p − 1) = 0,09–0,10, igual en las tres partes. No es saturación exacta: queda una pendiente dζ/dp = 0,06–0,07 ± 0,01, y no
+  hay ningún intervalo de τ con todos los p a ±0,1 de 1. Controles: el subrogado gaussiano da ζ_p ≈ 0,44 p; S1 y S2 no tienen la U.
+  El 2 h del 09/12 llega a rms 0,04 (n = 3); la hora de la mañana del 10/12 (1,9 mm menos de agua) no la tiene.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_11/zona_central_zeta_p.png]]
+- *Separación de escalas*: un tren sintético de dientes de sierra, con el mismo estimador, abre una banda ±0,1 recién con T/t_r ≈ 1000.
+  Con la separación de la cuba (≈ 20) no puede haber meseta, como sospechaba el usuario. Pero el tren con r ≈ 20 ni siquiera tiene la U,
+  y los datos sí: la cuba está más cerca de Burgers que el tren idealizado. Queda abierto por qué.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_11/tren_vs_datos.png]]
+- *Figuras del manuscrito con la semilla 3* (F3, F4 con la ventana del 10/12, anatomía, F14, F15, F16, F15c IAAFT, F18, A5), en el PDF.
+  El titular se mantiene: la brecha con el IAAFT en p = 7 es 1,4–1,8 para todo n, y el índice I (n = 3) da 0,43 ± 0,01 (paper 0,51).
+  Los primeros 10,8 min de la parte 1 tienen olas 5 % más grandes en S3; eso solo (no eventos raros) explica que S_6/σ⁶ ahí sea 1,4
+  veces el valor final.
