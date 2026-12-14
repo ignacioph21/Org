@@ -55,3 +55,18 @@ y el csch² teórico de ese f_ν arriba de f_c; reajustar; hasta converger. Carp
 - f_ν: 5,655 ± 0,024 Hz → 5,685 ± 0,025 Hz y queda fijo desde la primera iteración (probado hasta 5). Ẽ baja 1,3 %: es casi todo el
   piso de ruido integrado hasta 1 kHz. La cola sobre el csch² aporta muy poco.
 - Falta decidir si se adopta como definición, y en ese caso rehacer también el ajuste viejo que fija la ventana de las S_p.
+
+** [15:40] ¿Bifractal redondeado o multifractal? (Mitra et al. 2005)
+Lectura del usuario: la intermitencia es un bifractal redondeado, no multiscaling. Mitra, Bec, Pandit & Frisch (2005) advierten
+sobre artefactos: transitorios, redondeo de tamaño finito de un bifractal, leyes de potencia que compiten, correcciones logarítmicas.
+Carpeta =Día 4/Bifractal/=.
+- *Forma en U de la pendiente local (S3, n = 3):* todos los p ≥ 2 colapsan en un mínimo ≈ 0,85–1 en τ_U ≈ 180 ms (≈ τ_g).
+  Joroba hacia ≈ 300 ms (valle y esquina de la espalda). En τ_U: ζ_p = 0,45, 0,67, 0,76, 0,80 … 0,93 ± 0,03 para p = 0,5 … 6,
+  casi plano desde p = 2. El IAAFT da ≈ 0,38 p y coinciden solo en p = 2.
+- *Trenes sintéticos de distinta separación r:* r = 1000 tiene meseta real en 1. r = 20 (la nuestra) no tiene U. GLOBEX colapsa
+  por debajo de 1 (frentes densos, P(τ) satura).
+- *Redondeo vs r y vs τ_g/δ* (δ = ancho tanh mediano): la semilla 3 S3 (τ_g/δ = 7,7) satura mejor que cualquier tren (s_hi 0,04 vs
+  0,22–0,36). Los trenes no saturan para ningún δ: el redondeo viene del lado de la espalda/valle/período. Falta algo de la forma
+  real (punta, espalda). La r espectral subestima lo abrupto de los frentes.
+- Pendientes: figura de =bifractal_delta=, revisar 09/12 2 h (ζ_6 = −1,92, pipeline roto) y 10/12 mañana (ζ_6 = 1,75), tren con punta.
+Otros: calibración quizás con pasaaltos también (ofrecido recalcular la ganancia por mesetas, pendiente). =sp_combinado.pdf= al celu.
