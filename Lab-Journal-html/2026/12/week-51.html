@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Journal Week 51</title>
+<meta name="generator" content="Org Mode" />
+<link rel='stylesheet' href='../../../style.css' />
+<script defer src='../../../script.js'></script><style>.csl-entry{text-indent: -1.5em; margin-left: 1.5em;}</style>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Journal Week 51</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org2a27376">Referencias</a></li>
+<li><a href="#orgc8312c0">2026-12-14</a>
+<ul>
+<li><a href="#org5b3bd1c">[09:40] Semilla 3: rango centrado en τ<sub>g</sub> y modelo de frentes empírico</a></li>
+<li><a href="#org4b91fdb">[11:45] S<sub>p</sub> por n (n = 2–6, 174 τ): variantes y PDF combinado</a></li>
+<li><a href="#org5617edb">[12:02] Origen de la cola del espectro: forma de los frentes</a></li>
+<li><a href="#org355a15f">[12:10] Ẽ iterado en la Fig. 11 (S3, semilla 3)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org2a27376" class="outline-2">
+<h2 id="org2a27376">Referencias</h2>
+<div class="outline-text-2" id="text-org2a27376">
+<div class="csl-bib-body">
+</div>
+</div>
+</div>
+<div id="outline-container-orgc8312c0" class="outline-2">
+<h2 id="orgc8312c0">2026-12-14</h2>
+<div class="outline-text-2" id="text-orgc8312c0">
+</div>
+<div id="outline-container-org5b3bd1c" class="outline-3">
+<h3 id="org5b3bd1c">[09:40] Semilla 3: rango centrado en τ<sub>g</sub> y modelo de frentes empírico</h3>
+<div class="outline-text-3" id="text-org5b3bd1c">
+<p>
+Análisis en <code>Sexta iteración/Día 4/</code> (datos de la semilla 3 completa, S3).
+</p>
+<ul class="org-ul">
+<li>ζ<sub>p</sub> con un rango centrado en la media geométrica τ<sub>g</sub> = √(τ<sub>ν</sub> τ<sub>m</sub>) = 176 ms, por ahora ±20 %. No se usa el mínimo de rms(ζ − 1)
+(≈ 145 ms) del Día 3.</li>
+<li>Ricard &amp; Falcon tal cual no ajusta: supone Γτ ≪ 1 y acá 2Γτ ≈ 0,5. Con la fracción de ventanas con frente saturada sí ajusta,
+y el Γ libre coincide con el medido.</li>
+<li>Modelo sin ajuste: S<sub>p</sub> = (1 − P) S<sub>p</sub><sup>(sin frente)</sup> + P ⟨J<sup>p</sup>⟩, con P(τ) medida (frentes cuasi periódicos, cv 0,42, P ∝ τ<sup>0,91</sup>).
+Da χ²<sub>ν</sub> = 3,3 en ±20 %. Con frentes tanh (t* ≈ 13 ms) solo anda en la ventana entera (χ²<sub>ν</sub> = 1,4).</li>
+<li>Falta: la curvatura de S<sub>p</sub> con τ (pendiente mayor en los bordes).</li>
+</ul>
+<p>
+PDF: <a href="../../../Assets/2026/12/Day_14/intermitencia_dia4.pdf">../../../Assets/2026/12/Day_14/intermitencia_dia4.pdf</a>. Paso a paso de las figuras finales:
+<a href="../../../Assets/2026/12/Day_14/analisis_paso_a_paso.pdf">../../../Assets/2026/12/Day_14/analisis_paso_a_paso.pdf</a>.
+</p>
+</div>
+</div>
+<div id="outline-container-org4b91fdb" class="outline-3">
+<h3 id="org4b91fdb">[11:45] S<sub>p</sub> por n (n = 2–6, 174 τ): variantes y PDF combinado</h3>
+<div class="outline-text-3" id="text-org4b91fdb">
+<p>
+Figura nueva por n: serie, espectro y PDF arriba (separadas en otra figura); S<sub>p</sub>/τ, pendiente local y ζ<sub>p</sub> abajo, contra el IAAFT.
+</p>
+<ul class="org-ul">
+<li>Ajuste en ±25 % de τ<sub>g</sub> (141–220 ms) o en todo [τ<sub>ν</sub>, τ<sub>m</sub>] = 84–372 ms. n = 3, ζ<sub>6</sub>: 0,951 ± 0,027 (±25 %) y 1,235 ± 0,022 (completo).
+IAAFT monofractal: h ≈ 0,40 y 0,435 ± 0,005.</li>
+<li>ESS (Benzi): con S<sub>3</sub> de referencia, completo n = 3: ζ<sub>6</sub>/ζ<sub>3</sub> = 1,257 ± 0,015 (IAAFT 1,92). Con S<sub>2</sub>: ζ<sub>3</sub>/ζ<sub>2</sub> = 1,048 ± 0,006 y
+ζ<sub>6</sub>/ζ<sub>2</sub> = 1,18 ± 0,03 (±25 %). El IAAFT da exactamente p/ref en ESS porque su PDF tiene forma fija.</li>
+<li>Convergencia de momentos: el integrando |δ|<sup>p</sup> P(δ) tiene el máximo en ≈ 46 % del máximo de |δ|. Las 100 muestras mayores aportan
+menos del 1 % de S<sub>6</sub>. S<sub>6</sub>(τ<sub>g</sub>) queda dentro de ±5 % desde 2340 s (n = 3) y 3480 s (n = 2): p = 5 y 6 están convergidos.</li>
+<li><b>Frentes y espaldas para n = 3</b> (separados por la subida neta η(t + 2τ) − η(t)): S⁺ + S⁻ = S exacto. En τ<sub>g</sub> los frentes aportan el
+78 % (p = 1) al 98 % (p = 6). ζ<sub>6</sub>: frentes 0,885 ± 0,029, espaldas 4,36 ± 0,35 (±25 %); completo 1,159 y 3,92.</li>
+</ul>
+<p>
+Esto de intermitencia queda así por ahora; algunas figuras ya son finales.
+PDF combinado por capítulos (96 p.): <a href="../../../Assets/2026/12/Day_14/sp_combinado.pdf">../../../Assets/2026/12/Day_14/sp_combinado.pdf</a>. Por separado:
+<a href="../../../Assets/2026/12/Day_14/sp_signo_n3.pdf">../../../Assets/2026/12/Day_14/sp_signo_n3.pdf</a>, <a href="../../../Assets/2026/12/Day_14/integral_parcial_n.pdf">../../../Assets/2026/12/Day_14/integral_parcial_n.pdf</a>.
+</p>
+</div>
+</div>
+<div id="outline-container-org5617edb" class="outline-3">
+<h3 id="org5617edb">[12:02] Origen de la cola del espectro: forma de los frentes</h3>
+<div class="outline-text-3" id="text-org5617edb">
+<p>
+Pedido: un modelo lo más analítico posible (sin generar una señal parecida y sacarle la PSD), con progresión hacia los datos y
+comparando con mediciones de otras colas y con el canal grande. Carpeta <code>Día 4/Cola espectral/</code>.
+</p>
+<ul class="org-ul">
+<li>Teorema de Campbell sobre los frentes medidos, cada uno ajustado con una tanh (H y δ por frente; 7471 en S3 de la semilla 3). Tres
+niveles sin parámetros libres: L0 salto ideal (f⁻²), L1 frente tanh (corte exponencial), L2 rampa con quiebres de pendiente al pie
+y en la cima → 2ν⟨s²⟩/(2πf)⁴, con s = H/2δ.</li>
+<li><b>S3:</b> L1 se queda corto por órdenes de magnitud aun con la distribución de anchos. L2 da el dato dentro de 0,65–1,3 entre 2 y 45 Hz:
+la cola compensada por f⁴ es una meseta igual a ν⟨s²⟩. La cola la ponen los quiebres de pendiente del frente, no su suavidad
+ni la espalda. La mitad de la energía de la cola está a ±60 ms de un frente (6,7 % del tiempo).</li>
+<li><b>Mediciones del 13/10 y 14/10:</b> en S3, L2 da amplitud y pendiente (dato −4,0 a −4,7; L2 −3,9 a −4,4). En S1 (paleta) NO:
+ahí casi no hay frentes y la cola es mucho más empinada (−5,8 a −6,9).</li>
+<li><b>GLOBEX A1:</b> pendiente parecida, pero el dato tiene 2–5 veces la energía de L2. Falta algo más: rodillo, punta o frentes más abruptos.</li>
+<li>Pendiente: probar las esquinas con d²η/dt², término de la punta, P(s, t<sub>r</sub>) analítica, GLOBEX y S1.</li>
+</ul>
+<p>
+PDF: <a href="../../../Assets/2026/12/Day_14/cola_espectral.pdf">../../../Assets/2026/12/Day_14/cola_espectral.pdf</a>
+</p>
+</div>
+</div>
+<div id="outline-container-org355a15f" class="outline-3">
+<h3 id="org355a15f">[12:10] Ẽ iterado en la Fig. 11 (S3, semilla 3)</h3>
+<div class="outline-text-3" id="text-org355a15f">
+<p>
+Idea del usuario: Ẽ (energía total bajo el espectro) incluye la cola lineal. Iterar: ajustar f<sub>ν</sub>; recalcular Ẽ con el dato hasta f<sub>c</sub>
+y el csch² teórico de ese f<sub>ν</sub> arriba de f<sub>c</sub>; reajustar; hasta converger. Carpeta <code>Día 4/Etilde iterado/</code>.
+</p>
+<ul class="org-ul">
+<li>f<sub>ν</sub>: 5,655 ± 0,024 Hz → 5,685 ± 0,025 Hz y queda fijo desde la primera iteración (probado hasta 5). Ẽ baja 1,3 %: es casi todo el
+piso de ruido integrado hasta 1 kHz. La cola sobre el csch² aporta muy poco.</li>
+<li>Falta decidir si se adopta como definición, y en ese caso rehacer también el ajuste viejo que fija la ventana de las S<sub>p</sub>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
