@@ -119,3 +119,45 @@ Creado =~/Documentos/Sensor capacitivo y DAQ/= con un =CLAUDE.md= de contexto:
 - problemas conocidos (capacitor clase II, curvatura de la calibración, acople del cuerpo, ruido doble con tres sensores, mojado);
 - dónde está cada cosa y siete temas para discutir.
 El control del motor sigue en =Control del drive/= (agente =control-drive=).
+
+** [13:30] Proceso inverso: señal sintética con las S_p del dato y ablaciones
+Pregunta del usuario: ¿se puede construir una señal a partir de las S_p? Sí, pero no es única. Se hizo por aleatorización restringida
+(Schreiber 1998): N = 2048 puntos a 50 Hz (41 s), permutación de los cuantiles de S3 (semilla 3, parte 1), arranque IAAFT y recocido
+con intercambios en numba (~200 000 pasos/s, ~25 s por corrida). Se imponen la autocorrelación (2 s), log S_p y Γ_p = (S⁺−S⁻)/(S⁺+S⁻)
+(n = 2, 3; p = 1–6; 10 τ). Códigos =Día 5/Códigos/senal_sintetica_sp.py=, =zeta_sintetica.py= y =ablacion_sintetica.py=.
+- *Con todo impuesto:* ζ_p coincide con el dato hasta p = 6 (es circular). Falla p = 7–8 con n = 2 (serie corta). La serie sale con
+  dientes de sierra sin haber pedido ninguna forma de ola. Ajusta las S_p ~70 veces mejor que un trozo real de 41 s: las S_p hasta
+  p = 6 tienen poca información.
+- *Solo PDF + espectro + UN número, Γ_3 de n = 2 en 80 ms:* ζ_p de n = 3 pasa del IAAFT (ζ_4 = 1,71) al dato (1,06 contra 1,07).
+  La irreversibilidad sola explica casi toda la brecha con el IAAFT hasta p ≈ 4. Subestima p ≥ 5 y τ chico.
+- *log S_p sin Γ_p:* ζ_p bien, pero la señal tiene picos SIMÉTRICOS. La saturación de ζ_p no prueba la presencia de frentes: hay que
+  mostrar S_p y S_p^± juntas.
+- Falta: repetir a FS más alta y con más semillas, y comparar crestas y forma del frente de las sintéticas.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_15/ablacion_sintetica.png]]
+
+** [15:13] Datos de Bonneton (2023) y Mase & Kirby (1992): ζ_p en τ_g contra la cuba
+- *Datos de Bonneton:* el paper no tiene sección de disponibilidad de datos. Los recibió en privado: MK93 y BK94 de J. Kirby, vN03 de
+  A. van Dongeren. BK94 (CACR-94-14) y vN03 (tesis MSc, TU Delft) no son públicos.
+- *Mase & Kirby (1992), Caso 2* (f_p = 1 Hz, playa 1:20, Pierson–Moskowitz, 12 sensores de 47 a 2,5 cm): es público en el repo de
+  FUNWAVE-TVD. Bonneton usó el Caso 1 (0,6 Hz), que no está. Guardado en =Posgrado/Dataset real/Mase Kirby 1992/= con el PDF de
+  ICCE, el README y los sha256. Las series están a 20 Hz y duran 750 s (el original es de 40 Hz, decimado ×2).
+- *Espectro (=mase_kirby_sp.py=):* f_ν sube de 1,3 a 3,7 Hz hacia la costa (R² 0,95–0,98). R_B = 50–137 en la zona interna.
+- *ζ_p en τ_g, n = 3 (=taug_cuba_vs_mk.py=):*
+  - 15 cm: casi lineal (recién rota);
+  - 12,5–10 cm: se pasa de 1 y baja (frentes formándose);
+  - *7,5–5 cm:* saturación plana, ζ_p ≈ 0,82–0,87 con dζ/dp ≈ 0. En 5 cm se superpone con la cuba (ζ_2 = 0,80 en las dos,
+    ζ_4 = 0,87 contra 0,86);
+  - 2,5 cm: vuelve a crecer, porque dominan las ondas largas (f_p = 0,12 Hz), como en GLOBEX.
+
+  Que el plateau quede en ~0,85 y no en 1 se debe a que τ_g cae en la transición.
+- *Otros datos (búsqueda web y API de Zenodo):* sin series de η con olas irregulares en zona de surf interna.
+  - SUSCO y COBALTO (CIEM): solo informes, los datos se piden.
+  - HYBRID (CIEM): ondas bicromáticas.
+  - SandyDuck: campo, a 2 Hz.
+  - LIP11D y Boers (1996): a pedido.
+- Pendiente: pedir las corridas de Bonneton (Kirby / van Dongeren / Bonneton).
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_15/taug_cuba_vs_mk_h50.png]]
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_15/mase_kirby_sp_p1.png]]
