@@ -161,3 +161,12 @@ con intercambios en numba (~200 000 pasos/s, ~25 s por corrida). Se imponen la a
 [[file:../../../Assets/2026/12/Day_15/taug_cuba_vs_mk_h50.png]]
 #+ATTR_ORG: :width 700
 [[file:../../../Assets/2026/12/Day_15/mase_kirby_sp_p1.png]]
+
+** [15:30] Cierre del día
+- Búsqueda de datos externos cerrada por hoy. No hay otro conjunto público con η de olas irregulares en zona de surf interna además de
+  GLOBEX y Mase & Kirby Caso 2.
+- Pendientes:
+  1. ζ_p (o dζ/dp a p alto) contra R_B o h/h_b con todos los sensores de GLOBEX, de Mase–Kirby y de la cuba juntos. El criterio para
+     emparejar estaciones tiene que fijarse antes de mirar: hoy se eligió 5 cm porque coincidía mejor.
+  2. Pedir las corridas de Bonneton (MK93 Caso 1, BK94, vN03) a J. Kirby, A. van Dongeren o P. Bonneton.
+  3. Señal sintética: repetirla a FS más alta y con más semillas; comparar crestas y forma del frente.
