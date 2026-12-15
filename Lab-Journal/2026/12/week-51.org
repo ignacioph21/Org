@@ -70,3 +70,52 @@ Carpeta =Día 4/Bifractal/=.
   real (punta, espalda). La r espectral subestima lo abrupto de los frentes.
 - Pendientes: figura de =bifractal_delta=, revisar 09/12 2 h (ζ_6 = −1,92, pipeline roto) y 10/12 mañana (ζ_6 = 1,75), tren con punta.
 Otros: calibración quizás con pasaaltos también (ofrecido recalcular la ganancia por mesetas, pendiente). =sp_combinado.pdf= al celu.
+
+* 2026-12-15
+** [11:30] Burgers modificado con frentes KdV–Burgers: la pendiente residual y la U
+Análisis en =Sexta iteración/Día 5/= (S3, semilla 3 completa, n = 3). Pregunta: ¿de dónde sale la pendiente residual de ζ_p y la U de
+las pendientes locales, y cuánto explica un Burgers modificado sin nada ajustado a ζ_p?
+- *El dato:* dζ_p/dp es una sigmoide en ln p: 1,15 en p → 0 y un piso de 0,03–0,04 desde p ≈ 2,5 (Burgers ideal: 0; IAAFT: ≈ 0,4).
+  En el rango ±25 % alrededor de τ_g: ζ_6 = 0,950 ± 0,029 y dζ/dp(6) = 0,039 ± 0,009.
+- *El piso no es un exponente:* es el fondo de una U en τ. dζ/dp local (p 5 → 6) vale 0,140 a 93 ms, 0,032 a 165–174 ms y 0,199 a 291 ms.
+- *Sin modelo:* el |δ| máximo se da con el punto medio de la ventana sobre la punta de la ola. Compiten la subida finita del frente (hace
+  crecer |δ| con τ) y la punta angosta (pierde peso como w/τ). Frentes simples −0,53, compuestos +0,80, todas las olas −0,004 ± 0,026
+  (pendiente de ⟨|δ|^6⟩/⟨J^6⟩). J se correlaciona con la separación a la ola siguiente (Spearman 0,54).
+- *Modelo:* descomposición exacta S_p = P0 S0 + P1 S1 + P2 S2 por número de frentes en la ventana (detector a priori, una por ola). S0 y
+  S2 se toman del dato; S1 sale de un perfil ajustado ola por ola: rampas + subida tanh + punta sech², 8461 olas, R² mediano 0,985.
+  Monte Carlo con las vecinas reales y jackknife conjunto (20 × 300 s).
+- *Resultado:* reproduce la rama izquierda de la U (93–165 ms) y ζ_2 (0,803 contra 0,808). En ±25 %: ζ_6 = 0,893 ± 0,040 y
+  dζ/dp(6) = 0,016 ± 0,021, a ~1σ del dato. NO reproduce la rama derecha (τ ≳ 230 ms). Esa la dan los escalones ideales con las vecinas
+  reales, es decir, la geometría de diente de sierra entre olas, como en los trenes sintéticos del Día 4. La suma de los dos sigue
+  al dato entre 93 y 230 ms (observación, no modelo). El valle plano por ola no la arregla.
+- *Corrección:* el χ²_ν ≈ 0,5 de la versión de la mañana (=falcon_kdv2=) era una realización favorable del Monte Carlo con errores diagonales.
+- *Revisión independiente* (un agente): sin errores de implementación. Con umbral 3σ hay un sesgo de selección (los frentes compuestos
+  se cuentan dos veces). El χ²_ν diagonal sobre 73 p no está calibrado: los ζ_p tienen ~1,3 grados de libertad efectivos (corr(ζ_5, ζ_6) =
+  0,98), así que conviene comparar pocos estadísticos con covarianza jackknife.
+- Pendiente: serie sintética cosiendo los perfiles ajustados en los tiempos de frente medidos (¿salen las dos ramas?), punta fijada por
+  KdV y la U en S1/S2.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_15/kdv3_U.png]]
+Reporte en prosa (11 p.): [[file:../../../Assets/2026/12/Day_15/modelo_kdv_burgers.pdf]]. Los PDFs intermedios de la mañana (ajustes de
+dζ/dp, Falcon medido, multifrente, kdv2) quedan solo en =Día 5/Figuras/=.
+
+** [11:50] ζ_p hasta p = 12 y la integral parcial ("cumulante")
+S_p con p = 1, 2, …, 12 en el rango ±25 % (=sp_p_entero.py=) y la integral parcial C_p(Z) = ∫_{|δ|<Z} |δ|^p P dδ en τ_g = 176,5 ms
+(=integral_parcial_p12.py=), solo con los datos.
+- ζ_p sigue subiendo: ζ_6 = 0,951, ζ_9 = 1,05, ζ_12 = 1,11 ± 0,09, y pasa el 1 de Burgers en p ≈ 7–8. ζ_{p+1} − ζ_p = 0,030–0,039 entre
+  p = 2 y 7; baja a 0,023 ± 0,013, 0,017 ± 0,015 y 0,014 ± 0,017 en p = 9,5, 10,5 y 11,5.
+- Esa caída es de muestreo. Hasta p ≈ 8, F_p = C_p/S_p tiene su meseta antes del |δ| máximo (11,4 mm). Desde p ≈ 10 no cierra: en p = 12,
+  el 36 % de S_12 viene de |δ| > 8,9 mm, donde quedan menos de 100 eventos. Además el |δ| máximo no crece con τ (0,003 ± 0,015).
+- Conclusión: con 2 h el piso es plano (≈ 0,035) hasta p ≈ 8; para ver si decae de verdad harían falta más olas grandes, no más p.
+  Agregado al reporte de arriba.
+#+ATTR_ORG: :width 700
+[[file:../../../Assets/2026/12/Day_15/integral_parcial_p12.png]]
+
+** [11:56] Proyecto nuevo: sensor capacitivo y DAQ
+Pedido del usuario: un proyecto de Claude aparte para discutir el diseño y la electrónica del sensor y el control de la DAQ.
+No había ninguno; el material estaba repartido (driver Linux, =pdaq/V3=, tesis cap. 3, lock-in corregido, =Calibración sensores/=).
+Creado =~/Documentos/Sensor capacitivo y DAQ/= con un =CLAUDE.md= de contexto:
+- principio del sensor y configuración actual (61,3 kHz compartidos por los tres sensores, 250 kHz × 4 canales);
+- problemas conocidos (capacitor clase II, curvatura de la calibración, acople del cuerpo, ruido doble con tres sensores, mojado);
+- dónde está cada cosa y siete temas para discutir.
+El control del motor sigue en =Control del drive/= (agente =control-drive=).
