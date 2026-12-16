@@ -170,3 +170,45 @@ con intercambios en numba (~200 000 pasos/s, ~25 s por corrida). Se imponen la a
      emparejar estaciones tiene que fijarse antes de mirar: hoy se eligió 5 cm porque coincidía mejor.
   2. Pedir las corridas de Bonneton (MK93 Caso 1, BK94, vN03) a J. Kirby, A. van Dongeren o P. Bonneton.
   3. Señal sintética: repetirla a FS más alta y con más semillas; comparar crestas y forma del frente.
+
+* 2026-12-16
+** [mañana] Decisiones sobre la medición definitiva (semilla 3)
+- *csch² con la evolución:* el csch² no viene del forzado. Aparece al propagarse de la paleta a S1, S2 y S3: f_ν/f_m vale 1,15 en la paleta comandada, 1,17 en S1, 1,77 en S2 y 4,01 en S3.
+- *Diafonía S3→S1 (≈ 0,12 η_S3):* se usan las series CRUDAS. Sin la diafonía, Iribarren y los espectros casi no cambian. Va como aclaración en el apartado de sensores.
+- *Espectro de S1:* figura propia, después de la del forzado.
+  - Ajuste JONSWAP con σ y n fijos: H_m0 = 4,33 ± 0,22 mm, f_p = 1,406 ± 0,022 Hz, γ = 1,69 ± 0,51, R² = 0,953.
+  - *Decisión:* "JONSWAP" se usa solo como target. Lo que entra al agua es un espectro de banda ancha con pico.
+- *Notación:* índice de símbolos con 15 choques (C1–C15), resueltos en la v2.
+  - h0 = agua quieta sobre el fondo plano; h = profundidad local de cada sensor.
+  - E(f), S_x, S_k, T_obs, N_w, z, A_s, σ con subíndice.
+** [tarde] Figuras definitivas y traspaso al paper
+- PDF de figuras definitivas: solo figuras, con un recuadro "mencionar sí o sí" en cada una y el índice v2 al final. Cambios:
+  - F7 (Iribarren) en lineal y en log.
+  - F4 con pasabajos de 30 Hz, sin recuadro.
+  - Nueva figura de métodos F_def_olas: definición de ola individual.
+  - FA_sensor_lineal: puntos de la calibración larga del 01/12 en las bandas amarillas y PDF del nivel de la semilla 3.
+- *Intermitencia:* resultados del 14/12, en ±25 % de τ_g.
+  - I: dato contra IAAFT en tres paneles.
+  - II: S_p y ζ_p con n = 3 y 4. IAAFT: h = 0,400 ± 0,007; dato: ζ_6 = 0,951 ± 0,027.
+  - III: signadas con n = 3 por Δη. Frentes: ζ_6^+ = 0,885 ± 0,029.
+  - F15c y F16 salen.
+  - Complementarias: F14, F15, F18, los "cumulantes" (integral parcial) y Mase & Kirby.
+- *Traspaso* (Sexta iteración/Día 6/Traspaso paper, con la estructura del paper; no se escribió en Papers):
+  - TRASPASO.md;
+  - datos de la semilla 3 (643 MB en enlaces duros, más medicion.json con DELTA, ventanas, A y D por parte);
+  - calibración larga del 01/12 y calibración del 10/12;
+  - comun/simbolos.py.
+- *En curso al cierre:*
+  - intermitencia I–III rehechas con estilo.py (9 pt, 7 in) como scripts autocontenidos;
+  - colapso F13 con los espectros nuevos por semilla y altura.
+- *Pendientes:*
+  1. Elegir un solo f_ν de S3: 5,65 Hz (F11) o 5,98 Hz (ventana de la intermitencia).
+  2. Confirmar h0 = 40,5 mm.
+  3. Decidir si F14, F15 y F18 quedan.
+  4. Pasar F1b al 10/12.
+  5. Pasar la recta de FA a las A_s del 10/12.
+  6. Usar float32 en el NC.
+  7. Escribir un script autocontenido por figura en el paper.
+[[file:../../../Assets/2026/12/Day_16/figuras_definitivas.pdf][Figuras definitivas (PDF)]] · [[file:../../../Assets/2026/12/Day_16/indice_simbolos_v2.pdf][Índice de símbolos v2]] · [[file:../../../Assets/2026/12/Day_16/indice_simbolos_v1_con_choques.pdf][Índice v1 con choques]]
+#+ATTR_ORG: :width 300
+[[file:../../../Assets/2026/12/Day_16/F_def_olas.png]]
