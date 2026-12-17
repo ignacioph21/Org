@@ -236,3 +236,22 @@ Sesión del agente del paper (=Papers/Olas rompientes en escala de laboratorio=)
   6. Desvíos copiados de las definitivas.
   7. Agua del 10/12 y h bajo S3 en diciembre (tabla del colapso).
   8. Figuras nuevas y epígrafes en Secciones (F3b, F_def_olas, FI2): esperan el OK.
+** [18:00] Froude, f_ν(h) en GLOBEX y Mase & Kirby, A5 nueva y cierre del traspaso
+Sexta iteración, Día 7 (detalle en =Sexta iteración/Día 7/README.md=).
+- *Apunte de Froude:* qué conserva la semejanza de Froude y por qué comparar cuba, Mase & Kirby y GLOBEX no es mezclar peras con manzanas.
+  - f_ν√(h/g) ≈ 0,19 en tres órdenes de magnitud de Bo.
+  - GLOBEX A1–A3 colapsan contra h/h_b.
+  - La cuba del 14/10 queda en 0,13; sigue abierto.
+- *Prueba interna de Froude (figura nueva, solo cuba):* f_ν√(h/g) ∝ Bo^(0,01±0,02); tensión superficial y viscosidad descartadas a 28 y 42σ.
+  Entró al paper como F12b.
+- *GLOBEX después de la rotura* (criterio H_m0/h ≥ 0,42, el mismo que en Mase & Kirby): f_ν ∝ h^−0,65…−0,69; H_m0 ∝ h^≈0,63.
+  Son pruebas: no van al traspaso.
+- *A5:* cuba + GLOBEX + Mase & Kirby a igual R_B (170 / 177 / 156).
+- *Traspaso:* scripts autocontenidos de todas las figuras, idénticos píxel a píxel; el agente del paper ya lo instaló.
+- *Pendientes:*
+  1. Desvíos de las definitivas: bordes de bloque, 9 pt, eje t.
+  2. Agua del 10/12.
+  3. h bajo S3 el 09/12 y la mañana del 10/12.
+[[file:../../../Assets/2026/12/Day_17/froude.pdf][Apunte: invarianza de Froude (PDF)]]
+#+ATTR_ORG: :width 300
+[[file:../../../Assets/2026/12/Day_17/froude_prueba_interna.png]]
