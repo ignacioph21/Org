@@ -212,3 +212,27 @@ con intercambios en numba (~200 000 pasos/s, ~25 s por corrida). Se imponen la a
 [[file:../../../Assets/2026/12/Day_16/figuras_definitivas.pdf][Figuras definitivas (PDF)]] · [[file:../../../Assets/2026/12/Day_16/indice_simbolos_v2.pdf][Índice de símbolos v2]] · [[file:../../../Assets/2026/12/Day_16/indice_simbolos_v1_con_choques.pdf][Índice v1 con choques]]
 #+ATTR_ORG: :width 300
 [[file:../../../Assets/2026/12/Day_16/F_def_olas.png]]
+* 2026-12-17
+** [12:22] Traspaso al paper: medición definitiva (semilla 3), figuras e índice de símbolos
+Sesión del agente del paper (=Papers/Olas rompientes en escala de laboratorio=), a partir de =Sexta iteración/Día 6/Traspaso paper/TRASPASO.md=.
+- *Datos:* la medición principal pasa a ser =Datos/JONSWAP_2h_semilla_3= (643 MB; tres partes que nunca se unen), con las calibraciones de
+  diciembre (larga del 01/12 y 10/12), los preprocesados de intermitencia, las PSD nuevas del colapso y Mase & Kirby (1992). Copiados como
+  archivos normales; sha256 verificados contra =SHA256SUMS=; ya están enteros en el NC.
+- *Código:* =comun/medicion.py= (receta única de η) y =comun/simbolos.py= (notación de los rótulos). Un script autocontenido por figura
+  (26 figuras): F3, F3b (espectro de S1), F_def_olas, F4, F6, F7 (lineal y log), F8, AN_top10, F11, F12b (prueba de Froude), F13 (29 + 11
+  espectros; preprocesado aparte), A5 (cuba, GLOBEX y Mase & Kirby), FI1–FI3 (intermitencia I–III), F14/F15/F18 (complementarias),
+  FA_sensor_lineal (con la tabla del apéndice) y FA_ruido (sigue del 13/10).
+- *Verificación:* todas idénticas píxel a píxel a =Día 6/Figuras definitivas=. Las únicas diferencias son F14 y F15: su recuadro dice
+  ahora A_s, como pide la notación. Corrieron todas en una copia con =~/Documentos= oculto (bwrap): el repo es autocontenido.
+- *Notación:* p máximo en =estilo.py=, con =P_MAX_SP= = 6 (FI2, FI3, F15) y =P_MAX= = 5 (F18). Índice de símbolos en
+  =Notas/indice_simbolos/=. PDF de trabajo: =Códigos/Preparación_de_Figuras/figuras_definitivas.pdf= (con el índice al final).
+- *Lo reemplazado (13/10):* en =Papers/Pruebas/…/Archivo_2026-12-17= (fuera del NC).
+- *Pendientes del usuario* (detalle en =Notas/notas_secciones.md=):
+  1. f_ν único de S3.
+  2. h0: la regla del 03/12 choca con la del 16/12.
+  3. F14/F15/F18: si quedan.
+  4. F1b y el apéndice al 10/12.
+  5. float32.
+  6. Desvíos copiados de las definitivas.
+  7. Agua del 10/12 y h bajo S3 en diciembre (tabla del colapso).
+  8. Figuras nuevas y epígrafes en Secciones (F3b, F_def_olas, FI2): esperan el OK.
