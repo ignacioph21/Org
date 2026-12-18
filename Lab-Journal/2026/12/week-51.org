@@ -335,3 +335,25 @@ Versión de prueba que le gustó al usuario. En el paper la figura va con dos pa
 - K baja de 9,5 (60 ms) a 2,4 (544 ms); S_k sube de −1,08 a −0,14. En τ_g: K = 3,67 y S_k = −0,48.
 #+ATTR_ORG: :width 500
 [[file:../../../Assets/2026/12/Day_18/F14_n3_eje_cortado.png]]
+** [10:30] Figs. 13 y 15 del paper, letra interior y signadas del IAAFT
+- Fig. 15 (FI2): grilla del Día 4 (2×2 + ζ_p del alto de las dos filas). Rótulos de panel arriba a la derecha. Leyenda de p en (a.i): 2×3, 6 pt, fondo semiopaco. Fila de abajo: ζ_p(τ) − 1 y ζ_p(τ) − h p (derivada de 2 puntos entre τ consecutivos). Eje de (c) a la derecha. Agregada a intermittency.tex.
+- estilo.py: FUENTE_INTERIOR = 7,5 pt para todo texto adentro del recuadro de un gráfico (rótulos de panel, leyendas, anotaciones, insets); el resto sigue en 9 pt. Regeneradas las 26 figuras sin fallas.
+- Fig. 13 (F14_incrementos) al definitivo:
+  - solo n = 3, 7 PDF de τ_g/3 a 3τ_g (60–544 ms), sin Falcon (solo la gaussiana);
+  - (b) K y (c) −S_k en log-log contra τ/τ_g, en dos paneles del mismo alto con sharex;
+  - caché en Códigos/Resultados/F14_incrementos_cache.json.
+  - K ≈ τ^−0,94 en 60–120 ms (Burgers: τ^−1); K·2τ f_s ≈ 1,6–1,8.
+  - La versión con eje cortado quedó en el origen (Día 8).
+- Signadas del IAAFT (Pruebas/signadas_iaaft): exponentes de frentes y espaldas iguales dentro del error (ζ_3^± = 1,18–1,19) y amplitudes iguales (S⁺/S⁻ = 0,99). La asimetría del dato viene de las fases.
+** [10:32] Fig. 12 (colapso de espectros): fuera las 4 Bonneton del Día 1
+Decisión del usuario, aplicada por el agente del paper en =F13_colapso_semillas=.
+- *Se sacan:* Bonneton_h3_5_395, Bonneton_bien_profundidad_360, Bonneton_custom_395 y Bonneton_custom_360.
+- *Motivo:* forzado con el pico corrido.
+  - Su f_m está en 2,1–2,3 Hz; las demás JONSWAP, en 1,15–1,65 Hz.
+  - La ventana desde f_m/3 cae fuera del forzado, y en x < 1 se hunden 40–70 veces por debajo de csch².
+  - El rms de ln(Y·sinh²x) da 0,67–0,94, contra ≤ 0,51 en las demás.
+  - En palabras del usuario: "distrae menos del mensaje".
+- *Quedan* 25 de los 29 tramos viejos y las 11 de diciembre.
+- *Figura:* una sola leyenda (la original); las de diciembre van como JONSWAP (azul por nivel), sin marcadores de semilla.
+- *Pendiente:* el agua del 10/12 sigue sin registrar; provisoriamente figura como destilada.
+- La mediana y la media de F13 de las 09:38 se calcularon con las 40 curvas, antes de esta exclusión.
