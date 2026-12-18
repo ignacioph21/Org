@@ -327,7 +327,7 @@ Lo hizo el agente del paper; las pruebas están en =Papers/Pruebas/…/F13_media
   - A5 pasó al partido (R_B 162 / 168 / 149).
 #+ATTR_ORG: :width 400
 [[file:../../../Assets/2026/12/Day_18/F13_mediana.png]]
-** [10:10] Fig. 13 (incrementos, n = 3) con eje cortado: versión guardada, no va al paper
+** [10:06] Fig. 13 (incrementos, n = 3) con eje cortado: versión guardada, no va al paper
 Versión de prueba que le gustó al usuario. En el paper la figura va con dos paneles cerrados. Copia en
 =Sexta iteración/Día 8/F14 incrementos n3 eje cortado/=.
 - 7 PDF de incrementos de 3 puntos de S3, de τ_g/3 a 3τ_g (τ_g = 181,4 ms, f_ν = 5,655 Hz partido); solo se compara con la gaussiana.
