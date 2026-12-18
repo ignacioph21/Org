@@ -357,3 +357,44 @@ Decisión del usuario, aplicada por el agente del paper en =F13_colapso_semillas
 - *Figura:* una sola leyenda (la original); las de diciembre van como JONSWAP (azul por nivel), sin marcadores de semilla.
 - *Pendiente:* el agua del 10/12 sigue sin registrar; provisoriamente figura como destilada.
 - La mediana y la media de F13 de las 09:38 se calcularon con las 40 curvas, antes de esta exclusión.
+** [10:50] Figs. 12, 13, 17 y tabla de mediciones
+- Fig. 13 (F14_incrementos):
+  - barra de colores discreta en τ/τ_g, pegada a (a);
+  - paneles 6,5 mm más chicos y cuadrados;
+  - x de (a) en ±9,6, simétrico; margen vertical de 0,45 décadas.
+- Fig. 12 (F13_colapso_semillas):
+  - una sola leyenda (la original); las 11 de diciembre dibujadas como JONSWAP (azul por nivel);
+  - fuera las 4 Bonneton del Día 1, con forzado corrido (f_m 2,1–2,3 Hz); quedan 25 + 11 tramos. Registrado en el origen.
+- Agua: toda la de diciembre fue purificada (el usuario); las etiquetas "distilled" pasaron a "purified".
+- Tabla de mediciones: JONSWAP combinadas en una columna (N = 20).
+- Fig. 17 (FI3): con la grilla idéntica a la Fig. 15; en (c), las signadas del IAAFT (frentes = espaldas ≈ h p). Datos en Datos/intermitencia.
+- Pendiente: etiqueta alternativa a "JONSWAP". "Broad band" no sirve (γ = 3,3: ν ≈ 0,30, Q_p ≈ 3,2); propuesta: "irregular waves".
+** [11:20] Tabla, Fig. 7, Figs. 14 y 19, figuras de S1 y números por sensor
+- "JONSWAP" → "irregular waves" en todas las figuras con datos (la regeneración terminó sin fallas).
+- Tabla de mediciones:
+  - una línea por fila, sin las Bonneton;
+  - fila de f_m; la principal (semilla 3) en su propia columna y en negrita.
+  - Pendiente (el usuario): dónde va. Propuesta en Pruebas/…/tabla_condiciones: Tabla I por sensor (métodos) + Tabla II del colapso.
+- Fig. 7 (F6_HT):
+  - en vez de los histogramas, puntos del tamaño de un bin con opacidad 0,12; en (b), 1,6 veces más grandes; mismos colores en las dos columnas;
+  - mediana hueca (también en los paneles (a));
+  - límites de (b) ajustados al grueso de los datos (afuera queda el 0,4 %); rótulos H/h abajo, en negro.
+- Fig. 14 (FI1): sin el "(−8 mm)" en la leyenda; el corrimiento tiene que ir en el epígrafe.
+- Fig. 19 (FA_sensor_lineal): PDF con círculos huecos, como la Fig. 3.
+- setup.tex: agregadas la figura del espectro de S1 (fig:spectrumS1) y la de la definición de ola (fig:wavedef). La numeración se corre en 2.
+- Códigos/numeros_sensores.py → Resultados/numeros_sensores.json: todos los números por sensor
+  (alturas, períodos, momentos, k h, Ur, Iribarren, Sk, asimetría, partido). f_ν: S2 = 2,01 Hz, S3 = 5,655 Hz.
+** [11:23] Cierre del día
+Sexta iteración, Día 8. Registro en =Sexta iteración/Día 8/README.md=.
+- *Hecho:*
+  - Derivada logarítmica del espectro de S3: cruda y suavizada con gaussiana.
+  - S3 sobre la fig. 9 de Bonneton, digitalizada: colapsa (94 % dentro de la nube).
+  - La disipación quedó guardada como trabajo abierto.
+  - Se guardó la versión de la Fig. 13 con eje cortado.
+  - Se registró la exclusión de las Bonneton del Día 1 en la Fig. 12.
+- *En manos del agente del paper:* sumar S3 sobre la fig. 9 de Bonneton y Mase & Kirby contra la cuba (n = 3, rango acotado, con el partido).
+- *Decisiones pendientes:*
+  - Mediana con banda en el inset de la Fig. 12; habría que rehacerla con 36 curvas.
+  - ¿La joroba en x ≈ 1 sobrevive con A libre?
+  - Criterio f_c ≥ 1,5 f_ν.
+  - Agua del 10/12.
