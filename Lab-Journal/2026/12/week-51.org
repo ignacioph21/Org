@@ -255,3 +255,75 @@ Sexta iteración, Día 7 (detalle en =Sexta iteración/Día 7/README.md=).
 [[file:../../../Assets/2026/12/Day_17/froude.pdf][Apunte: invarianza de Froude (PDF)]]
 #+ATTR_ORG: :width 300
 [[file:../../../Assets/2026/12/Day_17/froude_prueba_interna.png]]
+* 2026-12-18
+** [09:13] Ajuste partido en todo el paper y criterio f_c ≥ 1,5 f_ν
+Sesión del agente del paper.
+- *Decisión:* f_ν sale siempre del ajuste partido: csch² hasta f_c y una recta en log hasta 35 Hz, con A fijada por Ẽ. Es una función única,
+  =Códigos/comun/partido.py=. Hasta hoy F13, A5 y toda la intermitencia usaban la csch² sola hasta 11,1 Hz.
+- *Criterio de f_c:* f_c ≥ 1,5 f_ν (la rodilla de la csch² dentro de su tramo), en lugar de la cota fija de 10 Hz.
+  - Lo decidió el perfil de costo en f_c de 48 espectros (los 40 de F13 y los 8 de F12).
+  - En el mínimo de f_c ≈ 7 Hz, f_ν > f_c y f_ν queda indeterminado (±2–4 Hz).
+  - A 3,5 cm (10/12), el mínimo de f_c ≈ 7 Hz es real; la cota de 10 Hz empeoraba la suma de cuadrados hasta 49 %.
+- *S3, semilla 3:* f_ν = (5,655 ± 0,024) Hz, f_c = (16,93 ± 0,15) Hz, β = −3,46 ± 0,04, R² = 0,9984, R_B = 166.
+  Antes: 5,98 ± 0,11 Hz.
+  - Escalas de la intermitencia: τ_ν = 88 ms, τ_g = 181 ms, rango 145–227 ms.
+  - ζ_p total: cambia ≤ 0,003.
+  - Signadas: espaldas ζ₁ 0,835 → 0,882; frentes ζ₁ 0,614 → 0,596.
+- *Figuras rehechas:* F11, F12 y F12b (iguales), F13, A5, FI1–FI3, F14, F15 y F18. PDF de preparación recompilado.
+  - A5 queda con R_B 162 (cuba), 168 (GLOBEX A1, 79,5 m) y 149 (Mase & Kirby, 2,5 cm). Antes eran 170, 177 y 156.
+  - Por encima de ~12 f_m, las colas de la cuba y de GLOBEX se superponen (β ≈ −3,5).
+- *Pendientes:*
+  1. Ẽ desde f_m exacto. En A5, la grilla de Welch de 16 T_m pone un bin justo en f_m: con ese bin, f_ν = 5,50 Hz; sin él, 5,66.
+  2. El filtro de F18 (=zeta_canal.json=) y FA_ruido siguen con el ajuste viejo.
+  3. Las dos figuras que pidió el agente de la rampa: S3 sobre la fig. 9 de Bonneton y Mase & Kirby contra la cuba en el rango acotado.
+- Registrado también en la memoria del agente del proyecto de origen (=ajuste-partido-paper.md=).
+** [09:00] Derivada logarítmica del espectro y colapso con la fig. 9 de Bonneton
+Sexta iteración, Día 8 (detalle en =Sexta iteración/Día 8/README.md=). Datos: semilla 3, S3, ajuste partido (f_ν = 5,655 Hz).
+- *d ln E/d ln f:* figuras de dos paneles, espectro arriba y derivada abajo con x compartido. Hay tres versiones: derivada cruda,
+  derivada de una gaussiana en log f (σ = 0,02 / 0,05 / 0,1 déc) y los tres sensores.
+  - Entre f_m y ~4 Hz la pendiente vale ≈ −1,6, por encima del −2 del modelo.
+  - Cae de a poco hasta ≈ −4,5 en 11–13 Hz y vuelve a ≈ −3 en la cola.
+  - En f_c el dato no muestra el salto del modelo partido.
+- *Fig. 9 de Bonneton (2023) digitalizada:* es vectorial, así que se leyeron los trazos del PDF. Son 8 curvas de vN03-C3; los ejes van de
+  0,1 a 3 en x y de 10⁻² a 10² en y; la calibración, controlada con su ω⁻² y su csch², da < 0,001 déc.
+  - S3 en sus variables, E(ω)/E_a = (E/Ẽ)·f_ν(coth(f_m/f_ν) − 1), sin parámetros libres.
+  - El 94 % de los puntos cae dentro de la nube gris; rms contra csch² = 0,061 déc, en x = 0,24–3.
+  - Hay una joroba en x ≈ 0,5–1, en el borde superior de la nube.
+- Se le pasó al agente del paper, junto con Mase & Kirby (2,5 cm) contra la cuba con n = 3 en el rango acotado, para sumarlas al lado de A5.
+#+ATTR_ORG: :width 500
+[[file:../../../Assets/2026/12/Day_18/bonneton_fig9_S3.png]]
+#+ATTR_ORG: :width 400
+[[file:../../../Assets/2026/12/Day_18/derivada_gauss_S3.png]]
+** [09:35] Disipación en S3 y balance de flujo: trabajo abierto, fuera del paper
+Lo hizo el agente del paper y quedó SOLO en =Sexta iteración/Día 8/Disipación/=, con README propio.
+- *Decisión del usuario:* en el paper no se habla de disipación hasta caracterizar la del fondo y las paredes.
+- *Modelo:* Burgers con frentes a √(gh). ε = ρg f_m H_c³/(4h), la de un bore débil; ν_c se cancela (disipación anómala).
+- *S3:* H_c = 3,43 mm; ν_c ≈ 226 ν_agua; ε espectral 15,1 mW/m²; bore ola por ola (24,4 ± 0,4) mW/m².
+  El cociente 0,62 = (H_c/⟨H³⟩^(1/3))³.
+- *Balance de flujo:* de S2 a S3 cae 65 % (ΔF/Δx = 10–12 mW/m²). De S1 a S2 SUBE 52 %, sin explicación por ahora.
+- *Pendientes:* A_s de cada sensor, flujo no lineal (cnoidal o Boussinesq), capa límite de fondo y paredes.
+** [09:38] Mediana y media de los 40 espectros colapsados (Fig. 12 del paper)
+Lo hizo el agente del paper; las pruebas están en =Papers/Pruebas/…/F13_mediana/=. Ya usa el ajuste partido con f_c ≥ 1,5 f_ν.
+- *Método:* cada curva, cola incluida, se interpola en log sobre una grilla común de x = f/f_ν. Solo hay estadística donde hay al menos la
+  mitad de las curvas (x = 0,1–8).
+- *Cociente contra csch²(x)* (media / media geométrica / mediana):
+
+  | x | media | media geométrica | mediana |
+  |---|---|---|---|
+  | 0,1 (21 curvas) | 0,55 | 0,35 | 0,61 |
+  | 0,3 | 0,76 | 0,62 | 0,73 |
+  | 1 | 1,30 | 1,25 | 1,25 |
+  | 2 | 1,03 | 1,00 | 1,00 |
+  | 3 | 1,29 | 1,21 | 1,16 |
+  | 5 (cola) | 9,1 | 7,8 | 8,6 |
+- Entre x = 0,3 y 3 la mediana sigue la csch² dentro de ±25 %, con una joroba en x ≈ 1, la misma que contra Bonneton.
+- *Opinión del agente (a discutir):*
+  - Como resumen, mediana o media geométrica con banda 16–84.
+  - La joroba puede venir en parte de fijar A con Ẽ: el déficit cerca de f_m obliga a un exceso en otro lado. Probar con A libre.
+  - La mediana pesa igual corridas de 2 min y de 2 h: sirve como guía visual.
+  - Para el paper propone solo la mediana con su banda en el inset compensado. *Decisión del usuario pendiente.*
+- También de hoy:
+  - Prueba de la Fig. 10 (F11) en dos paneles cuadrados: E/Ẽ y el compensado f²E/(A f_ν²), sin hablar de disipación.
+  - A5 pasó al partido (R_B 162 / 168 / 149).
+#+ATTR_ORG: :width 400
+[[file:../../../Assets/2026/12/Day_18/F13_mediana.png]]
